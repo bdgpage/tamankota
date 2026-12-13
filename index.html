@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direktori & Toponimi Taman Kota Bandung | DPKP Kota Bandung</title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js for True Interactive 360° Spherical Panorama & Video Simulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bandung: {
+                            forest: '#0D4C2F',
+                            deep: '#08331F',
+                            ivory: '#F5F2EB',
+                            paper: '#FAF8F5',
+                            sage: '#8FA282',
+                            moss: '#4A6B53',
+                            orange: '#E06A2B',
+                            charcoal: '#1E2420'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D4C2F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E06A2B;
+        }
+
+        /* Search Keyword Highlight Style (Forest & Cream Theme) */
+        mark.search-highlight {
+            background-color: #FEF08A;
+            color: #08331F;
+            font-weight: 700;
+            padding: 0.05em 0.25em;
+            border-radius: 0.25em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            border-bottom: 2px solid #E06A2B;
+        }
+
+        /* Parallax & Reveal Animations */
+        .hero-bg-layer {
+            will-change: transform;
+            transform: scale(1.08);
+            transition: transform 0.1s ease-out;
+        }
+
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Topographic Pattern */
+        .topo-pattern {
+            background-color: #F5F2EB;
+            background-image: radial-gradient(#8FA282 0.75px, transparent 0.75px), radial-gradient(#8FA282 0.75px, #F5F2EB 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Horizontal Slider Core Styling */
+        #sliderViewport {
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        #parksTrack {
+            display: flex;
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        #parksTrack.is-dragging {
+            transition: none;
+        }
+
+        .park-slide {
+            min-width: 100%;
+            width: 100%;
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: 42% 58%;
+            min-height: 430px;
+            background: #ffffff;
+        }
+
+        @media (max-width: 1023px) {
+            .park-slide {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+        }
+
+        /* Slide Cue Pulse Animation */
+        @keyframes nudgeRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+        .animate-nudge {
+            display: inline-block;
+            animation: nudgeRight 1.5s ease-in-out infinite;
+        }
+
+        /* 360 Canvas Cursor */
+        #panoCanvasContainer {
+            cursor: grab;
+            touch-action: none;
+        }
+        #panoCanvasContainer:active {
+            cursor: grabbing;
+        }
+
+        /* Pulse Ring for 360 Hotspots */
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #E06A2B;
+            animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-bandung-ivory text-bandung-charcoal font-sans antialiased selection:bg-bandung-orange selection:text-white overflow-x-hidden">
+
+    <!-- ==================== STICKY NAVIGATION HEADER ==================== -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-4 sm:px-8 text-white">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Identity Pemkot Bandung & DPKP -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg group-hover:bg-bandung-orange transition-colors">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7c-2.5 2.5-3.5 5.5-2 8.5 1.5 1.5 3.5 1.5 5 0 1.5-3 .5-6-3-8.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold tracking-tight text-sm sm:text-base leading-none">RTH KOTA BANDUNG</span>
+                        <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-bandung-orange text-white">rth.bandung.go.id</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-white/80 font-medium mt-0.5">DPKP Kota Bandung • Bidang Taman & Dekorasi Kota</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                <a href="#hero" class="hover:text-bandung-orange transition-colors">Beranda</a>
+                <a href="#profil-dpkp" class="hover:text-bandung-orange transition-colors">Profil DPKP</a>
+                <a href="#kajian-toponimi" class="hover:text-bandung-orange transition-colors">25 Taman Toponimi</a>
+                <a href="#kajian-toponimi" onclick="openFirst360()" class="px-4 py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white font-semibold shadow-md transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                    <span>Jelajah 360°</span>
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobileMenu" class="hidden lg:hidden mt-3 mx-auto max-w-7xl rounded-2xl bg-bandung-deep/95 backdrop-blur-xl border border-white/15 p-4 shadow-2xl">
+            <div class="flex flex-col gap-3 text-sm font-medium">
+                <a href="#hero" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Beranda</a>
+                <a href="#profil-dpkp" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Profil DPKP & Bidang Taman</a>
+                <a href="#kajian-toponimi" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Direktori 25 Taman Toponimi</a>
+                <button onclick="toggleMobileMenu(); openFirst360();" class="mt-1 py-2.5 px-4 rounded-xl bg-bandung-orange text-white font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-street-view"></i> Mulai Tur Virtual 360°
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION (FULL-SCREEN PARALLAX) ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div id="heroParallaxBg" class="hero-bg-layer absolute inset-0 bg-cover bg-center bg-no-repeat"
+             style="background-image: url('Cover taman.jpg'), url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=2000&q=85');">
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-bandung-deep/85 via-bandung-forest/75 to-bandung-deep/95"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(8,51,31,0.65)_100%)]"></div>
+        <div class="absolute inset-0 pointer-events-none opacity-30" style="background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-24 pb-16 text-center text-white">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-bandung-ivory mb-6 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-bandung-orange animate-ping"></span>
+                <span>Portal Resmi Ruang Terbuka Hijau • Pemerintah Kota Bandung</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6 drop-shadow-md">
+                Direktori & Toponimi <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-emerald-200">Taman Kota Bandung</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-white/90 font-normal leading-relaxed mb-10">
+                Merawat warisan kota taman (<em>Tuinstad</em>) dan mengembalikan jati diri sejarah melalui pembaruan penamaan <strong>25 Taman Kota Bandung</strong> berbasis kajian toponimi, lengkap dengan dokumentasi visual serta tur interaktif <strong>360 derajat</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#kajian-toponimi" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-bandung-orange hover:bg-orange-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-orange-950/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-tree"></i>
+                    <span>Jelajahi 25 Taman Kota</span>
+                </a>
+                <a href="#profil-dpkp" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Tentang DPKP Kota Bandung</span>
+                </a>
+            </div>
+
+            <a href="#profil-dpkp" class="inline-flex flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/75 hover:text-white transition-colors group">
+                <span>Gulir ke Bawah</span>
+                <div class="w-7 h-11 rounded-full border-2 border-white/40 flex justify-center p-1.5 group-hover:border-bandung-orange transition-colors">
+                    <div class="w-1.5 h-2.5 rounded-full bg-bandung-orange animate-bounce"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 2. PROFIL DPKP KOTA BANDUNG & BIDANG TAMAN ==================== -->
+    <section id="profil-dpkp" class="relative py-20 sm:py-28 px-4 sm:px-8 bg-bandung-paper border-b border-bandung-sage/25 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 reveal-card">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bandung-orange mb-3">
+                        <span class="w-8 h-[2px] bg-bandung-orange"></span>
+                        <span>Kelembagaan & Pengelolaan RTH</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bandung-forest leading-tight mb-6">
+                        DPKP Kota Bandung & Bidang Taman dan Dekorasi Kota
+                    </h2>
+                    <p class="text-bandung-charcoal/85 text-base sm:text-lg leading-relaxed mb-5">
+                        <strong>Dinas Perumahan dan Kawasan Pemukiman (DPKP) Kota Bandung</strong> melalui <strong>Bidang Taman dan Dekorasi Kota</strong> memegang mandat strategis dalam merencanakan, menata, memelihara, dan merevitalisasi Ruang Terbuka Hijau (RTH), taman kota, jalur hijau, serta estetika dekorasi perkotaan di Kota Bandung.
+                    </p>
+                    <p class="text-bandung-charcoal/80 text-base leading-relaxed mb-8">
+                        Selaras dengan visi melestarikan sejarah tata ruang Bandung sejak era <em>Gemeente</em> (1905–1950), DPKP Kota Bandung berkolaborasi dengan tim ahli sejarah dan toponimi untuk menata kembali penamaan <strong>25 taman ikonik</strong> agar selaras dengan akar budaya Sunda, flora lokal, dan memori kolektif masyarakat.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-white border border-bandung-sage/25 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-bandung-forest/10 text-bandung-forest flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-seedling text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-bandung-forest text-base mb-1">Pengelolaan & Konservasi RTH</h3>
+                            <p class="text-sm text-bandung-charcoal/75 leading-relaxed">Pemeliharaan vegetasi, keanekaragaman hayati, serta fungsi ekologis paru-paru Kota Bandung.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-bandung-sage/25 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-bandung-orange/15 text-bandung-orange flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-map-signs text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-bandung-forest text-base mb-1">Pelestarian Identitas Toponimi</h3>
+                            <p class="text-sm text-bandung-charcoal/75 leading-relaxed">Penyelarasan nama taman berbasis arsip peta kolonial, keputusan dewan 1950, dan kearifan lokal.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-bandung-sage/25 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-bandung-forest/10 text-bandung-forest flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-bandung-forest text-base mb-1">Dekorasi & Estetika Kota</h3>
+                            <p class="text-sm text-bandung-charcoal/75 leading-relaxed">Penataan lanskap artistik, pencahayaan taman, serta ruang interaksi publik yang inklusif dan nyaman.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-bandung-sage/25 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-bandung-orange/15 text-bandung-orange flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-vr-cardboard text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-bandung-forest text-base mb-1">Digitalisasi Informasi Publik</h3>
+                            <p class="text-sm text-bandung-charcoal/75 leading-relaxed">Penyediaan akses informasi rth.bandung.go.id lengkap dengan galeri dokumentasi & tur virtual 360°.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 reveal-card">
+                    <div class="rounded-3xl bg-bandung-forest text-white p-7 sm:p-9 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-bandung-orange/20 blur-2xl"></div>
+                        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl"></div>
+
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider uppercase mb-4">Ikhtisar Kajian RTH</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-3">Mengembalikan Roh Sejarah Taman Bandung</h3>
+                            <p class="text-sm text-white/80 leading-relaxed mb-7">
+                                Sejak awal abad ke-20, Bandung dikenal sebagai kota taman yang asri. Kajian toponimi menelusuri jejak peta tahun 1905, 1937, hingga Sidang Perwakilan Rakyat Kota Bandung tahun 1950.
+                            </p>
+
+                            <div class="grid grid-cols-2 gap-4 mb-7">
+                                <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                                    <div class="text-3xl sm:text-4xl font-extrabold text-bandung-orange font-serif">25</div>
+                                    <div class="text-xs sm:text-sm text-white/90 font-medium mt-1">Taman Kajian Toponimi</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-300 font-serif">20</div>
+                                    <div class="text-xs sm:text-sm text-white/90 font-medium mt-1">Pembaruan Nama Asli</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                                    <div class="text-3xl sm:text-4xl font-extrabold text-amber-200 font-serif">3</div>
+                                    <div class="text-xs sm:text-sm text-white/90 font-medium mt-1">Integrasi Kawasan</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                                    <div class="text-3xl sm:text-4xl font-extrabold text-white font-serif">360°</div>
+                                    <div class="text-xs sm:text-sm text-white/90 font-medium mt-1">Tur Virtual & Galeri</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-bandung-deep/70 border border-white/10 flex items-center gap-3.5">
+                                <i class="fa-solid fa-building-columns text-bandung-orange text-xl"></i>
+                                <div class="text-xs text-white/85 leading-snug">
+                                    <strong>Kantor DPKP Kota Bandung:</strong><br>
+                                    Jl. Caringin No. 103, Babakan Ciparay, Kota Bandung • Portal RTH: <strong>rth.bandung.go.id</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DIREKTORI & KAJIAN TOPONIMI 25 TAMAN (HORIZONTAL SLIDER) ==================== -->
+    <section id="kajian-toponimi" class="py-16 sm:py-24 px-4 sm:px-8 topo-pattern relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal-card">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-bandung-forest/10 text-bandung-forest text-xs font-bold uppercase tracking-widest mb-3">
+                    Katalog Interaktif 25 Taman Kota
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bandung-forest mb-4">
+                    Transformasi Nama & Sejarah Toponimi Taman
+                </h2>
+                <p class="text-bandung-charcoal/80 text-base sm:text-lg">
+                    Geser kartu ke samping atau gunakan tombol navigasi untuk menelusuri jejak sejarah ke-25 taman kota Bandung. Klik <strong>"Tur Virtual 360° & Galeri"</strong> pada setiap kartu.
+                </p>
+            </div>
+
+            <!-- Interactive Search & Filter Bar -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-lg border border-bandung-sage/25 mb-8">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-bandung-charcoal/45"></i>
+                        <input type="text" id="searchInput" placeholder="Cari nama taman baru, nama lama, jalan, atau sejarah (misal: Merdeka, Balubur, Pieterspark, Cisangkuy)..."
+                               class="w-full pl-11 pr-10 py-3 rounded-2xl bg-bandung-ivory/70 border border-bandung-sage/30 focus:outline-none focus:border-bandung-forest focus:bg-white text-sm transition-all">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-bandung-charcoal/50 hover:text-bandung-orange">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2" id="filterButtons">
+                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-forest text-white shadow-sm transition-all">
+                            Semua (25)
+                        </button>
+                        <button data-filter="perubahan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                            Pembaruan Toponimi (20)
+                        </button>
+                        <button data-filter="penggabungan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                            Penggabungan Kawasan (3)
+                        </button>
+                        <button data-filter="tetap" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                            Nama Dipertahankan (2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Counter & Slide Indicator Cue -->
+                <div class="mt-3 pt-3 border-t border-bandung-sage/15 flex flex-wrap items-center justify-between gap-2 text-xs text-bandung-charcoal/70">
+                    <span id="resultCountText">Menampilkan <strong>25</strong> dari <strong>25</strong> taman kota Bandung</span>
+
+                    <div class="flex items-center gap-3">
+                        <span id="slideCueBanner" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bandung-orange/15 text-bandung-orange font-bold">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                            <span>Geser / Klik Panah untuk Taman Berikutnya</span>
+                            <i class="fa-solid fa-chevron-right animate-nudge"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HORIZONTAL SLIDER WRAPPER -->
+            <div id="sliderSectionWrapper" class="relative">
+
+                <!-- Top Slider Bar: Taman Position + Next Park Sign + Prev/Next Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span id="sliderCounterBadge" class="px-3.5 py-1.5 rounded-full bg-bandung-forest text-white text-xs sm:text-sm font-bold shadow-sm">
+                            Taman 1 / 25
+                        </span>
+                        <span id="prevParkPreviewHint" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/70 bg-white/85 px-3 py-1.5 rounded-full border border-bandung-sage/25">
+                            <i class="fa-solid fa-arrow-left text-bandung-forest"></i>
+                            <span>Sebelumnya:</span>
+                            <strong id="prevParkNameText" class="text-bandung-forest">-</strong>
+                        </span>
+                        <span id="nextParkPreviewHint" class="inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/75 bg-white/90 px-3 py-1.5 rounded-full border border-bandung-sage/25">
+                            <span>Berikutnya:</span>
+                            <strong id="nextParkNameText" class="text-bandung-forest">Taman Merdeka</strong>
+                            <i class="fa-solid fa-arrow-right text-bandung-orange animate-nudge"></i>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="sliderPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
+                                class="px-3.5 py-2 rounded-xl bg-white hover:bg-bandung-forest text-bandung-forest hover:text-white border border-bandung-sage/30 shadow-sm text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button id="sliderNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
+                                class="px-3.5 py-2 rounded-xl bg-bandung-forest hover:bg-bandung-orange text-white shadow-sm text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none">
+                            <span>Berikutnya</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Slider Viewport (1 full-width card per slide + edge navigation arrows) -->
+                <div class="relative">
+                    <!-- Floating Left Edge Arrow -->
+                    <button id="floatingPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
+                            class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white hover:bg-bandung-orange text-bandung-forest hover:text-white shadow-xl border border-bandung-sage/30 items-center justify-center text-base transition-all disabled:opacity-30 disabled:pointer-events-none">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <!-- Floating Right Edge Arrow -->
+                    <button id="floatingNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
+                            class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-bandung-orange hover:bg-orange-600 text-white shadow-xl border-2 border-white items-center justify-center text-base transition-all disabled:opacity-30 disabled:pointer-events-none">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Overflow Hidden Track Container -->
+                    <div id="sliderViewport" class="rounded-3xl shadow-xl border border-bandung-sage/25 bg-white">
+                        <div id="parksTrack">
+                            <!-- 25 Full-Width Slides injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Pagination Dots & Quick Jump Bar -->
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/90 backdrop-blur-sm px-5 py-3.5 rounded-2xl border border-bandung-sage/25 shadow-sm">
+                    <div id="sliderDotsContainer" class="flex flex-wrap items-center justify-center gap-1.5">
+                        <!-- Pagination dots injected dynamically -->
+                    </div>
+                    <div class="text-xs text-bandung-charcoal/65 font-medium shrink-0">
+                        <i class="fa-regular fa-hand-pointer text-bandung-orange mr-1"></i>
+                        Seret kartu, tekan panah keyboard, atau klik titik untuk berpindah
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State if Search Finds Nothing -->
+            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-bandung-sage/25 shadow-sm">
+                <div class="w-16 h-16 rounded-full bg-bandung-ivory text-bandung-forest flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-tree-city"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-bandung-forest mb-2">Taman Tidak Ditemukan</h3>
+                <p class="text-sm text-bandung-charcoal/75 max-w-md mx-auto mb-5">Kata kunci pencarian Anda tidak cocok dengan data 25 taman kota. Silakan coba kata kunci lain atau atur ulang filter.</p>
+                <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-xl bg-bandung-forest text-white text-sm font-semibold hover:bg-bandung-deep transition-colors">
+                    Tampilkan Semua 25 Taman
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-bandung-deep text-white pt-16 pb-10 px-4 sm:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-bandung-orange flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">RTH Kota Bandung</h3>
+                            <p class="text-xs text-white/70">rth.bandung.go.id</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/80 leading-relaxed mb-4">
+                        Dinas Perumahan dan Kawasan Pemukiman (DPKP) Kota Bandung — Bidang Taman dan Dekorasi Kota. Mengelola ruang terbuka hijau yang lestari, inklusif, dan berakar pada sejarah toponimi Kota Bandung.
+                    </p>
+                    <div class="flex items-center gap-3 text-xs text-emerald-300 font-medium">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Sumber Data: Kajian Sejarah & Toponimi 25 Taman Kota Bandung</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-serif text-lg font-bold mb-4 text-amber-200">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-white/80">
+                        <li><a href="#hero" class="hover:text-bandung-orange transition-colors">Beranda Utama (Parallax)</a></li>
+                        <li><a href="#profil-dpkp" class="hover:text-bandung-orange transition-colors">Profil DPKP & Bidang Taman Kota</a></li>
+                        <li><a href="#kajian-toponimi" class="hover:text-bandung-orange transition-colors">Direktori 25 Taman Toponimi</a></li>
+                        <li><button onclick="openFirst360()" class="hover:text-bandung-orange transition-colors text-left">Pengalaman Video & Panorama 360°</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-serif text-lg font-bold mb-4 text-amber-200">Kontak Layanan</h4>
+                    <ul class="space-y-2.5 text-sm text-white/80">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-bandung-orange mt-1"></i>
+                            <span>Jl. Caringin No. 103, Kota Bandung, Jawa Barat</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-globe text-bandung-orange"></i>
+                            <span>rth.bandung.go.id</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-building text-bandung-orange"></i>
+                            <span>DPKP Kota Bandung</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
+                <p>&copy; 2026 Dinas Perumahan dan Kawasan Pemukiman (DPKP) Kota Bandung. Hak Cipta Dilindungi.</p>
+                <p>Bidang Taman dan Dekorasi Kota • Pelestarian Tuinstad Bandung</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. MODAL INTERAKTIF: VIDEO 360° & GALERI FOTO TAMAN ==================== -->
+    <div id="parkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/80 backdrop-blur-md transition-opacity">
+        <div class="bg-bandung-paper w-full max-w-6xl max-h-[94vh] rounded-3xl shadow-2xl border border-white/20 overflow-hidden flex flex-col">
+
+            <!-- Modal Top Bar -->
+            <div class="bg-bandung-forest text-white px-5 py-4 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modalNumberBadge" class="w-9 h-9 rounded-xl bg-bandung-orange text-white font-bold text-sm flex items-center justify-center shrink-0">#01</span>
+                    <div class="truncate">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="modalTitle" class="font-serif text-lg sm:text-2xl font-bold truncate">Taman Tongkeng</h3>
+                            <span id="modalStatusPill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 font-semibold">Pembaruan Toponimi</span>
+                        </div>
+                        <p id="modalOldName" class="text-xs text-white/80 truncate">Sebelumnya: Taman Anak Tongkeng</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="navigateModal(-1)" title="Taman Sebelumnya" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="navigateModal(1)" title="Taman Berikutnya" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button onclick="closeParkModal()" title="Tutup" class="p-2.5 rounded-xl bg-bandung-orange hover:bg-orange-600 text-white transition-colors ml-1">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="overflow-y-auto p-4 sm:p-6 space-y-6">
+
+                <!-- Mode Switcher Tabs: Video/Panorama 360° vs Galeri Foto -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-bandung-sage/25 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <button id="tab360Btn" onclick="switchModalTab('360')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-bandung-forest text-white flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-vr-cardboard"></i>
+                            <span>Tur Video & Panorama 360°</span>
+                        </button>
+                        <button id="tabGalleryBtn" onclick="switchModalTab('gallery')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-bandung-charcoal hover:bg-bandung-ivory flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Galeri Foto Taman</span>
+                        </button>
+                    </div>
+
+                    <div class="text-xs text-bandung-charcoal/70 px-3 hidden md:flex items-center gap-2">
+                        <i class="fa-solid fa-hand-pointer text-bandung-orange"></i>
+                        <span>Seret layar 360° ke segala arah untuk meninjau suasana taman</span>
+                    </div>
+                </div>
+
+                <!-- VIEW A: INTERACTIVE 360° VIDEO & PANORAMA VIEWER -->
+                <div id="view360Section" class="space-y-3">
+                    <div class="relative w-full h-[340px] sm:h-[440px] rounded-2xl overflow-hidden bg-bandung-deep shadow-inner border border-bandung-sage/30">
+                        <div id="panoCanvasContainer" class="w-full h-full"></div>
+
+                        <div class="absolute top-4 left-4 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-semibold border border-white/15 pointer-events-none">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <span>VIDEO 360° INTERAKTIF • <span id="panoAngleDisplay">0° UTARA</span></span>
+                        </div>
+
+                        <div class="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white pointer-events-none">
+                            <i id="compassNeedle" class="fa-solid fa-compass text-bandung-orange text-xl transition-transform duration-75"></i>
+                        </div>
+
+                        <div id="hotspotOverlayCard" class="absolute bottom-16 left-4 right-4 sm:right-auto sm:max-w-sm p-3.5 rounded-2xl bg-bandung-deep/85 backdrop-blur-md border border-white/20 text-white text-xs shadow-xl">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-crosshairs"></i> Titik Tinjau Toponimi
+                                </span>
+                                <span id="videoTimerDisplay" class="font-mono text-[11px] text-white/75">00:14 / 01:30</span>
+                            </div>
+                            <p id="hotspotText" class="text-white/90 leading-relaxed">Menampilkan lanskap tajuk pepohonan rindang dan tata ruang terbuka hijau sesuai kajian sejarah.</p>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/15 text-white text-xs">
+                            <div class="flex items-center gap-2">
+                                <button id="togglePlay360Btn" onclick="toggleAutoRotate360()" class="px-3 py-1.5 rounded-lg bg-bandung-orange hover:bg-orange-600 font-semibold flex items-center gap-1.5 transition-colors">
+                                    <i id="play360Icon" class="fa-solid fa-pause"></i>
+                                    <span id="play360Label">Putar 360°</span>
+                                </button>
+                                <button onclick="resetCamera360()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors" title="Reset Sudut Pandang">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset
+                                </button>
+                            </div>
+
+                            <div class="hidden sm:flex items-center gap-2 flex-1 max-w-xs mx-3">
+                                <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                                    <div id="video360Progress" class="h-full bg-bandung-orange w-1/3 transition-all duration-300"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="zoomCamera360(-8)" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center" title="Perbesar (Zoom In)">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                                <button onclick="zoomCamera360(8)" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center" title="Perkecil (Zoom Out)">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW B: GALERI FOTO TAMAN -->
+                <div id="viewGallerySection" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="modalGalleryGrid"></div>
+                </div>
+
+                <!-- Detailed Historical & Toponymy Narrative Box -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-bandung-sage/25 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-bandung-sage/15">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-bandung-orange">Kajian Sejarah & Toponimi Lengkap</span>
+                            <h4 id="modalNarrativeHeading" class="font-serif text-xl font-bold text-bandung-forest mt-0.5">Asal-Usul & Rekomendasi Penamaan</h4>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs bg-bandung-ivory px-3.5 py-2 rounded-xl border border-bandung-sage/20">
+                            <i class="fa-solid fa-map-pin text-bandung-orange"></i>
+                            <span id="modalLocationText" class="font-semibold text-bandung-charcoal">Kota Bandung</span>
+                        </div>
+                    </div>
+                    <p id="modalFullStory" class="text-sm sm:text-base text-bandung-charcoal/85 leading-relaxed">
+                        Deskripsi sejarah toponimi lengkap akan tampil di sini.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: DATA 25 TAMAN, HORIZONTAL SLIDER & 360° ENGINE ==================== -->
+    <script>
+        const parksData = [
+            {
+                id: 1,
+                oldName: "Taman Anak Tongkeng",
+                newName: "Taman Tongkeng",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. Tongkeng & Jl. Patrakomala",
+                era: "Peta 1905 – Sidang Dewan 1950",
+                fullStory: "Pada peta kolonial tahun 1905 hingga pascakemerdekaan 1958, area di sudut persimpangan Jalan Tongkeng dan Patrakomala ini masih berupa lahan terbuka hijau tanpa nama. Secara toponimi, Jalan Tongkeng dulunya bernama Van Oldenbarneveldweg sebelum diubah melalui keputusan Sidang Perwakilan Rakyat Kota Bandung tahun 1950. Nama Tongkeng berasal dari sebutan lokal bagi tanaman bunga merambat beraroma harum (Telosma cordata) yang biasa dimanfaatkan sebagai tanaman hias, pakan lebah, dan bahan masakan. Kajian ini merekomendasikan penghapusan kata 'Anak' menjadi Taman Tongkeng agar selaras dengan identitas jalan dan kekayaan flora lokal Jawa Barat.",
+                hotspotNote: "Sudut persimpangan Jalan Tongkeng & Patrakomala dengan vegetasi peneduh dan tanaman hias lokal.",
+                palette: { skyTop: "#1a4d33", skyMid: "#5b8c6b", ground: "#233628", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 2,
+                oldName: "Taman Balai Kota",
+                newName: "Taman Merdeka",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Jl. Wastukencana / Jl. Merdeka (Kompleks Balai Kota)",
+                era: "Pieterspark 1890 – Sidang Dewan 1950",
+                fullStory: "Taman ini awalnya bernama Pieterspark, dibangun sekitar tahun 1890 atas gagasan Asisten Residen Bandung P. F. Sijthoff dan dirancang oleh Reinhard Teuscher di lahan bekas pasar untuk menghormati kontribusi Sijthoff. Pada tahun 1950, Sidang Perwakilan Rakyat Kota Bandung mengubah namanya menjadi Taman Merdeka. Secara toponimi, nama Merdeka merujuk pada Kampung Merdika, permukiman bersejarah yang berkembang pesat di dekat sekolah guru bumiputra (Kweekschool) sejak abad ke-19. Oleh karena itu, kajian ini merekomendasikan pengembalian nama Taman Balai Kota menjadi Taman Merdeka guna melestarikan jejak sejarah dan toponim asli kawasan tersebut.",
+                hotspotNote: "Lanskap bersejarah eks Pieterspark 1890 dengan pepohonan raksasa dan aliran sungai kecil di jantung kota.",
+                palette: { skyTop: "#0f3d28", skyMid: "#6fa382", ground: "#1f3324", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 3,
+                oldName: "Taman Dewi Sartika",
+                newName: "Taman Wastukancana",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Koridor Jl. Wastukencana (Selatan Balai Kota)",
+                era: "Bagian Selatan Pieterspark 1890 – 1950",
+                fullStory: "Pada masa penjajahan Belanda, taman yang berbatasan langsung dengan Jalan Wastukencana ini merupakan bagian selatan dari kompleks Pieterspark yang didirikan pada tahun 1890. Penamaan Taman Dewi Sartika baru disematkan pada 4 Desember 1996 bersamaan dengan peresmian monumen patung pahlawan nasional tersebut oleh Wali Kota Wahyu Hamijaya. Dari sisi toponimi, Jalan Wastukencana dulunya bernama Engelbert van Bevervoordeweg sebelum diganti pada 1950 merujuk pada Niskala Wastu Kancana, Raja Sunda abad ke-14. Kajian merekomendasikan pengembalian nama menjadi Taman Wastukancana agar selaras dengan toponimi jalan dan warisan sejarah lokal.",
+                hotspotNote: "Koridor hijau selatan bekas Pieterspark yang berbatasan langsung dengan Jalan Wastukencana.",
+                palette: { skyTop: "#144730", skyMid: "#7ea88b", ground: "#263b2b", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 4,
+                oldName: "Taman Film",
+                newName: "Taman Balubur",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Kawasan Tamansari / Bawah Layang Pasupati",
+                era: "Catatan Sejarah Kweekschool 1866",
+                fullStory: "Taman Film merupakan taman tematik modern di bawah Jembatan Layang Pasupati yang diresmikan oleh Wali Kota Bandung pada 14 September 2014 di tengah kawasan komersial Baltos dan Tamansari. Meskipun berfungsi aktif sebagai ruang publik kreatif, penamaan tematiknya dinilai mengaburkan identitas sejarah setempat. Dari perspektif toponimi, kawasan ini berada di wilayah Kampung Balubur, sebuah permukiman tua yang telah tercatat dalam catatan sejarah Kweekschool sejak tahun 1866 sebagai batas timur kota di tengah hamparan sawah. Kajian merekomendasikan perubahan nama menjadi Taman Balubur guna menghidupkan kembali memori historis kawasan tersebut.",
+                hotspotNote: "Ruang terbuka kreatif di kawasan bersejarah Kampung Balubur, Tamansari.",
+                palette: { skyTop: "#1e3a2f", skyMid: "#5c7d6d", ground: "#2a302c", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1496307653780-42ee777d4833?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 5,
+                oldName: "Taman Fitness",
+                newName: "Taman Tengku Angkasa",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Jl. Tengku Angkasa, Kawasan Dago",
+                era: "Peta 1905–1958 & Keputusan Dewan 1950",
+                fullStory: "Dalam peta kolonial tahun 1905, 1910, 1937 hingga peta pascakemerdekaan 1958, lahan di kawasan Dago ini tercatat sebagai ruang terbuka hijau yang belum memiliki nama resmi. Secara toponimi, ruas jalan di sisi taman tersebut dulunya bernama Heytinglaan pada masa Hindia Belanda, lalu diubah menjadi Jalan Tengku Angkasa melalui keputusan sidang dewan kota pada tahun 1950. Nama tersebut diambil dari sosok pejuang perlawanan rakyat Aceh terhadap kolonial Belanda asal Bakongan tahun 1925–1927. Kajian merekomendasikan penggantian nama Taman Fitness menjadi Taman Tengku Angkasa untuk memperkuat nilai kesejarahan.",
+                hotspotNote: "Area olahraga luar ruang di bawah naungan pohon-pohon tua kawasan Dago.",
+                palette: { skyTop: "#134e32", skyMid: "#72a685", ground: "#213827", accent: "#10b981" },
+                photos: [
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 6,
+                oldName: "Taman Foto",
+                newName: "Taman Campaka / Taman Kamuning",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. Anggrek, Gandapura & Kemuning",
+                era: "Tjampakaplein / Taman Tjampaka 1950",
+                fullStory: "Taman berbentuk segitiga di persimpangan Jalan Anggrek dan Gandapura ini diresmikan sebagai Taman Foto pada 21 September 2013. Pada era kolonial, taman ini telah berdiri dengan beberapa kali pergantian nama, mulai dari Nassauplein, Bernhardplein (1937), Heliantusplein (1940), hingga Tjampakaplein, yang kemudian diindonesiakan menjadi Taman Tjampaka pada tahun 1950. Nama Campaka merujuk pada pohon cempaka wangi khas Jawa Barat. Kajian ini merekomendasikan pengembalian nama asli menjadi Taman Campaka, atau alternatifnya Taman Kamuning sesuai lokasi Jalan Kemuning, demi menjaga kontinuitas sejarah dan identitas ekologis kawasan.",
+                hotspotNote: "Taman segitiga historis di distrik flora Jalan Anggrek dan Kemuning.",
+                palette: { skyTop: "#174b31", skyMid: "#8ab396", ground: "#293d2d", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 7,
+                oldName: "Taman Gesit",
+                newName: "Taman Dipati Ukur",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Koridor Jl. Dipati Ukur",
+                era: "Peta 1905–1958 & Keputusan Dewan 1950",
+                fullStory: "Diresmikan sebagai taman tematik pada 1 April 2015, lahan di Jalan Dipati Ukur ini sejak peta tahun 1905, 1910, hingga 1958 sudah berfungsi sebagai ruang terbuka hijau tanpa nama resmi. Secara toponimi, Jalan Dipati Ukur pada era kolonial tahun 1940 bernama Beatrix Boulevard sebelum diubah namanya pada tahun 1950. Nama Dipati Ukur diambil dari tokoh sejarah Priangan abad ke-17, Bupati Ukur sekaligus Wedana Priangan yang memimpin perlawanan terhadap Mataram pascaserangan Batavia 1628. Kajian mengusulkan perubahan menjadi Taman Dipati Ukur untuk menghormati warisan kepahlawanan lokal.",
+                hotspotNote: "Ruang publik hijau aktif di koridor pendidikan dan sejarah Jalan Dipati Ukur.",
+                palette: { skyTop: "#0e442b", skyMid: "#629677", ground: "#1f3325", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 8,
+                oldName: "Taman Inklusi",
+                newName: "Taman Maluku (Penggabungan Kawasan)",
+                category: "penggabungan",
+                categoryLabel: "Penggabungan Kawasan",
+                location: "Sudut Utara Kompleks Taman Maluku (Seberang GOR Saparua)",
+                era: "Molukkenpark 1911 – Taman Maluku 1950",
+                fullStory: "Taman Inklusi diresmikan pada Januari 2016 tepat di seberang pintu selatan GOR Saparua, berada di sudut utara blok ruang hijau yang sama dengan Taman Maluku. Secara historis, kawasan ini merupakan satu kesatuan dengan kompleks ruang terbuka yang dirancang pada masa kolonial Belanda sejak 1911 dengan nama Molukkenpark, yang kemudian berganti nama menjadi Taman Maluku pada tahun 1950. Karena posisinya yang menyatu dan jauh lebih muda dibandingkan taman induknya, kajian merekomendasikan penggabungan identitas penamaan Taman Inklusi kembali ke toponim aslinya, yakni Taman Maluku.",
+                hotspotNote: "Zona ramah difabel yang menyatu secara historis dengan kompleks Molukkenpark 1911.",
+                palette: { skyTop: "#12492f", skyMid: "#78a88a", ground: "#243829", accent: "#38bdf8" },
+                photos: [
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 9,
+                oldName: "Taman Pustaka Bunga Kandaga Puspa",
+                newName: "Taman Cilaki",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Koridor Jl. Cilaki (Tengah)",
+                era: "Hutan Kota Kolonial Tjilakiplein 1937",
+                fullStory: "Taman yang berdekatan dengan Taman Lansia ini dulunya merupakan bagian tengah dari kawasan hutan kota kolonial bernama Tjilakiplein yang tercatat pada peta tahun 1937. Membentang dari Jalan Diponegoro hingga Jalan Ciliwung, Tjilakiplein awalnya dirancang dengan pepohonan alami yang menyerupai hutan kota sebelum direvitalisasi Pemerintah Kota Bandung menjadi tiga bagian tematik berbeda. Berdasarkan sejarah serta popularitas nama awalnya sejak masa kolonial, kajian mengusulkan agar Taman Pustaka Bunga Kandaga Puspa dikembalikan ke toponim asalnya menjadi Taman Cilaki untuk mempertahankan kesatuan identitas historis kawasan.",
+                hotspotNote: "Koleksi flora dan hamparan hijau bagian tengah eks hutan kota Tjilakiplein 1937.",
+                palette: { skyTop: "#184f34", skyMid: "#82b093", ground: "#223626", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 10,
+                oldName: "Taman Lansia",
+                newName: "Taman Cisangkuy",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Jl. Cisangkuy (Sisi Timur Gedung Sate)",
+                era: "Tjilakiplein 1937 – Peta 1958 (Taman Cisangkuy)",
+                fullStory: "Diresmikan sebagai ruang publik ramah lansia pada 31 Desember 2014 di sisi timur Gedung Sate, lahan hijau ini memiliki akar sejarah sejak era kolonial. Pada peta tahun 1937, area ini merupakan bagian utara dari kawasan hutan kota Tjilakiplein yang dirancang terintegrasi dengan kompleks Gedung Sate dan Museum Geologi. Selanjutnya, pada peta pascakemerdekaan tahun 1958, taman ini secara khusus tercatat dengan nama Taman Cisangkuy. Guna merawat memori kolektif serta kesinambungan tata ruang kota sejak era kolonial, kajian merekomendasikan pengembalian nama menjadi Taman Cisangkuy.",
+                hotspotNote: "Jalur pedestrian teduh dan danau retensi di sisi timur kompleks bersejarah Gedung Sate.",
+                palette: { skyTop: "#0d4c2f", skyMid: "#70a183", ground: "#1c3022", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 11,
+                oldName: "Taman Maluku",
+                newName: "Taman Maluku (Dipertahankan)",
+                category: "tetap",
+                categoryLabel: "Nama Dipertahankan",
+                location: "Jl. Ambon / Jl. Seram (Archipelwijk)",
+                era: "Molukkenpark 1911 – Sidang Dewan 1950",
+                fullStory: "Taman Maluku dirancang sejak tahun 1911 sebagai bagian dari kawasan permukiman bertema kepulauan Nusantara (Archipelwijk) di era Hindia Belanda dengan nama awal Molukkenpark. Sempat direncanakan sebagai lokasi monumen peringatan kemerdekaan Belanda pada 1913 sebelum diganti air mancur, taman ini kemudian berkembang menjadi fasilitas olahraga tenis pada tahun 1917. Melalui keputusan Sidang Perwakilan Rakyat Kota Bandung tahun 1950, nama Molukkenpark secara resmi diindonesiakan menjadi Taman Maluku. Kajian ini merekomendasikan untuk mempertahankan nama Taman Maluku karena nilai historisnya yang kuat dan mengakar di masyarakat.",
+                hotspotNote: "Pepohonan berusia lebih dari satu abad di jantung kawasan bersejarah Archipelwijk.",
+                palette: { skyTop: "#0f4229", skyMid: "#65997a", ground: "#1e3223", accent: "#10b981" },
+                photos: [
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 12,
+                oldName: "Taman Musik Centrum",
+                newName: "Taman Centrum",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Jl. Sumbawa / Jl. Belitung",
+                era: "Kolam Renang Het Centrum 1928",
+                fullStory: "Diresmikan sebagai Taman Musik Centrum pada 1 Maret 2014, ruang hijau di Jalan Sumbawa ini dulunya merupakan lahan terbuka tanpa nama pada peta tahun 1937 dan 1958. Secara historis, penamaan Centrum merujuk pada Kolam Renang Het Centrum yang terletak tepat di sebelah selatannya. Kolam renang rancangan Prof. Wolff Schoemaker yang dibuka pada 1 Maret 1928 tersebut menjadi pusat rekreasi modern dan olahraga renang pelajar H.B.S. di Bandung. Kajian merekomendasikan penyederhanaan nama menjadi Taman Centrum agar selaras dengan toponimi bersejarah kawasan tersebut.",
+                hotspotNote: "Ruang terbuka hijau di sisi utara bangunan cagar budaya Het Centrum rancangan Wolff Schoemaker.",
+                palette: { skyTop: "#164a30", skyMid: "#77a688", ground: "#25382a", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 13,
+                oldName: "Taman Pasupati / Taman Jomblo",
+                newName: "Taman Balubur (Penggabungan Kawasan)",
+                category: "penggabungan",
+                categoryLabel: "Penggabungan Kawasan",
+                location: "Persimpangan Jl. Tamansari & Kebon Bibit",
+                era: "Permukiman Tua Kampung Balubur 1866",
+                fullStory: "Taman Pasupati atau populer disebut Taman Jomblo diresmikan pada 4 Januari 2014 tepat di bawah Jalan Layang Pasupati, persimpangan Jalan Tamansari dan Kebon Bibit. Letaknya berdampingan langsung dengan Taman Film di sisi baratnya. Dari sisi toponimi, sebutan tematik 'Jomblo' maupun nama infrastruktur 'Pasupati' dinilai kurang mencerminkan akar sejarah lokal. Kawasan ini sebenarnya merupakan bagian dari permukiman tua Kampung Balubur yang tercatat dalam sumber sejarah sejak tahun 1866. Oleh karena itu, kajian merekomendasikan penggabungan taman ini dengan Taman Film menjadi Taman Balubur.",
+                hotspotNote: "Ruang interaksi publik di persimpangan Tamansari – Kebon Bibit yang menyatu dalam kawasan Balubur.",
+                palette: { skyTop: "#1f3c30", skyMid: "#628273", ground: "#29302c", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 14,
+                oldName: "Taman Pers Malabar",
+                newName: "Taman Malabar",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Bundaran Jl. Malabar, Kawasan Karees",
+                era: "Perencanaan Kawasan Karees 1917 (Malabarpark)",
+                fullStory: "Dibuka secara resmi pada 1 April 2015, cikal bakal taman di bundaran Jalan Malabar ini berasal dari perencanaan kawasan permukiman Karees tahun 1917 dengan nama Malabarpark. Pada masa kolonial, nama-nama jalan di kawasan ini mengambil inspirasi dari gunung-gunung di Jawa Barat, seperti Gunung Malabar yang berperan penting sebagai sumber mata air Sungai Citarum serta lokasi stasiun pemancar radio pertama di Hindia Belanda pada 1917. Kajian merekomendasikan penghapusan kata 'Pers' dan mengembalikan nama menjadi Taman Malabar sebagai bentuk pengindonesiaan dari Malabarpark.",
+                hotspotNote: "Bundaran hijau asri warisan tata kota kawasan Karees tahun 1917.",
+                palette: { skyTop: "#11472e", skyMid: "#6b9e7e", ground: "#1f3325", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 15,
+                oldName: "Taman Pet Park",
+                newName: "Taman Cihapit",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. Ciliwung & Jl. Bengawan",
+                era: "Tjilakiplein 1937 – Memori Kawasan Cihapit",
+                fullStory: "Taman di persimpangan Jalan Ciliwung dan Bengawan ini tercatat pada peta tahun 1937 sebagai bagian selatan hutan kota Tjilakiplein dan pada peta 1958 bernama Taman Cilaki. Meskipun berada di koridor Jalan Cilaki, kawasan ini secara historis lebih lekat dengan memori kolektif wilayah Cihapit, khususnya peristiwa bersejarah Kamp Tjihapit pada masa pendudukan Jepang tahun 1942–1945 yang menampung ribuan interniran sipil. Untuk menghormati nilai sejarah serta identitas budaya kawasan setempat, kajian ini merekomendasikan penggantian nama Taman Pet Park menjadi Taman Cihapit.",
+                hotspotNote: "Ruang terbuka hijau bagian selatan koridor Cilaki–Cihapit yang teduh dan ramah warga.",
+                palette: { skyTop: "#154b31", skyMid: "#7aa88b", ground: "#233829", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 16,
+                oldName: "Taman Radio",
+                newName: "Taman Ranggamalela",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. Ir. H. Juanda (Dago) & Jl. Ranggamalela",
+                era: "Bilderdijkstraat – Keputusan Dewan 1950",
+                fullStory: "Terletak di persimpangan Jalan Ir. H. Juanda (Dago) dan Jalan Ranggamalela, lahan hijau ini belum memiliki nama resmi pada peta kolonial 1937 maupun pascakemerdekaan 1958. Secara toponimi, Jalan Ranggamalela dulunya bernama Bilderdijkstraat pada masa Belanda sebelum diganti pada tahun 1950. Nama Ranggamalela merujuk pada tokoh patih sakti dari Pulo Tamiang dalam khazanah sastra lisan Sunda klasik, cerita Bujang Pangalasan. Kajian ini merekomendasikan perubahan nama Taman Radio menjadi Taman Ranggamalela guna memperkuat identitas sejarah jalan sekaligus melestarikan warisan sastra Sunda.",
+                hotspotNote: "Simpul ruang hijau strategis di persimpangan Dago dan Jalan Ranggamalela.",
+                palette: { skyTop: "#13472e", skyMid: "#6c9e80", ground: "#213627", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 17,
+                oldName: "Taman Superhero",
+                newName: "Taman Anggrek",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Jl. Anggrek / Jl. Bengawan",
+                era: "Orchidee-plein 1937 – Taman Anggrek 1950",
+                fullStory: "Taman segitiga di Jalan Anggrek ini memiliki sejarah panjang sejak era kolonial. Berdasarkan peta tahun 1933–1938, lokasi ini awalnya bernama Wilhelmina-plein sebelum diubah menjadi Orchidee-plein (tercatat pada peta 1937 dan 1946) seiring penataan distrik bertema flora di kawasan tersebut. Setelah kemerdekaan, Sidang Perwakilan Rakyat Kota Bandung tahun 1950 mengindonesiakan namanya menjadi Taman Anggrek, yang tetap tercatat pada peta tahun 1958. Demi memulihkan keterkaitan sejarah dan identitas lokal, kajian merekomendasikan agar nama tematik Taman Superhero dikembalikan menjadi Taman Anggrek.",
+                hotspotNote: "Taman segitiga di koridor distrik flora Orchidee-plein sejak dekade 1930-an.",
+                palette: { skyTop: "#164d32", skyMid: "#7ea88d", ground: "#243829", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 18,
+                oldName: "Taman Vanda",
+                newName: "Taman Wastukancana (Penggabungan Kawasan)",
+                category: "penggabungan",
+                categoryLabel: "Penggabungan Kawasan",
+                location: "Persimpangan Jl. Merdeka & Jl. Jawa",
+                era: "Kawasan Kampung Merdika & Pieterspark",
+                fullStory: "Taman Vanda menempati lahan segitiga strategis di persimpangan Jalan Merdeka dan Jalan Jawa, tepat di tenggara Taman Balai Kota dan utara Katedral Santo Petrus. Secara historis, taman ini merupakan bagian dari pengembangan ruang terbuka hijau di sekitar kawasan bersejarah Kampung Merdika dan kompleks Pieterspark era kolonial. Untuk menciptakan koherensi tata ruang dan kesinambungan penamaan di sepanjang koridor pusat pemerintahan kota, kajian merekomendasikan agar kawasan Taman Vanda digabungkan secara administratif dan toponimis dengan Taman Dewi Sartika menjadi satu kesatuan, yakni Taman Wastukancana.",
+                hotspotNote: "Lahan segitiga strategis di depan Katedral Santo Petrus yang terintegrasi ke koridor Wastukancana.",
+                palette: { skyTop: "#11452c", skyMid: "#6c9e7e", ground: "#203325", accent: "#38bdf8" },
+                photos: [
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 19,
+                oldName: "Taman Cikapayang Dago",
+                newName: "Taman Cikapayang",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. Ir. H. Juanda & Jl. Diponegoro",
+                era: "Peta Kota 1937 & Toponim Sungai Setempat",
+                fullStory: "Terletak di persimpangan strategis Jalan Ir. H. Juanda dan Diponegoro, ruang hijau ini telah dirancang sejak era kolonial dan tercatat pada peta kota tahun 1937. Meskipun pada peta tahun 1958 taman ini belum mencantumkan nama resmi, masyarakat Bandung secara turun-temurun mengenalnya sebagai Taman Cikapayang, merujuk pada nama kawasan dan aliran sungai setempat. Guna menjaga kesederhanaan penyebutan serta mempertahankan kontinuitas historis yang telah mengakar di tengah masyarakat, kajian mengusulkan penyederhanaan nama resmi menjadi Taman Cikapayang.",
+                hotspotNote: "Gerbang utama kawasan Dago di persimpangan bersejarah Diponegoro dan aliran Cikapayang.",
+                palette: { skyTop: "#0e472c", skyMid: "#689b7c", ground: "#1f3324", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 20,
+                oldName: "Taman Telkom",
+                newName: "Taman Japati",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Sudut Jl. Japati & Jl. Surapati",
+                era: "Kompleks Burung Sadang Serang 1940 (Djapati-laan)",
+                fullStory: "Taman di sudut Jalan Japati dan Surapati ini berkaitan erat dengan sejarah pembangunan kawasan permukiman 'Kompleks Burung' di Sadang Serang. Menurut laporan koran Sipatahoenan tahun 1940 serta peta tahun 1945–1946, pembangunan perkampungan baru bagi penduduk pribumi di utara Juliana Boulevard memunculkan penamaan jalan menggunakan nama-nama burung, salah satunya Djapati-laan (kini Jalan Japati). Guna memperkuat keterikatan ruang publik dengan sejarah permukiman dan toponimi jalan setempat, kajian merekomendasikan perubahan nama Taman Telkom menjadi Taman Japati.",
+                hotspotNote: "Ruang hijau sudut Jalan Japati & Surapati dengan jejak sejarah permukiman 1940.",
+                palette: { skyTop: "#14492f", skyMid: "#77a688", ground: "#223627", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 21,
+                oldName: "Taman Babakan Siliwangi",
+                newName: "Taman Lebak Siliwangi",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Lembah Sungai Cikapundung, Jl. Siliwangi",
+                era: "Toponim Lebakgede (Peta 1937 & 1958)",
+                fullStory: "Hutan kota seluas 3,8 hektar di lembah Sungai Cikapundung ini dikenal pada peta kolonial tahun 1937 dan 1958 dengan toponim Lebakgede (lembah luas) yang masih berupa persawahan berteras. Kawasan ini dikembangkan menjadi pusat kesenian pada dekade 1970-an hingga 1982. Nama Siliwangi berasal dari perubahan nama jalan kolonial Dr. de Grootweg menjadi Jalan Siliwangi pada tahun 1950. Agar selaras dengan wilayah administratif Kelurahan Lebak Siliwangi sekaligus merawat jejak sejarah kawasan, kajian merekomendasikan penyesuaian nama menjadi Taman Lebak Siliwangi.",
+                hotspotNote: "Forest walk di tengah kanopi hutan kota alami seluas 3,8 hektar di lembah Cikapundung.",
+                palette: { skyTop: "#0a3b24", skyMid: "#4d8263", ground: "#182b1e", accent: "#10b981" },
+                photos: [
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 22,
+                oldName: "Taman Cikapundung Riverspot",
+                newName: "Taman Cikapundung Hilir",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Tepi Sungai Cikapundung (Dekat Jl. Asia Afrika)",
+                era: "Tjikapoendoeng-Oost & West (1937 – 1950)",
+                fullStory: "Diresmikan pada 2 Juli 2015 di tepi Sungai Cikapundung dekat Jalan Asia Afrika, taman ini dibangun melalui program rehabilitasi sungai dengan anggaran APBN untuk memperbaiki citra kawasan. Secara historis, penamaan toponimi di sekitar sungai ini telah dibahas sejak masa kolonial pada tahun 1937 dengan nama Tjikapoendoeng-Oost dan Tjikapoendoeng-West, sebelum diubah menjadi Jalan Cikapundung Timur dan Barat pada tahun 1950. Kajian merekomendasikan penggantian istilah asing 'Riverspot' menjadi Taman Cikapundung Hilir sesuai letak geografis dan identitas sungainya.",
+                hotspotNote: "Plaza tepi sungai bersejarah di jantung kawasan Asia Afrika Bandung.",
+                palette: { skyTop: "#13472e", skyMid: "#659678", ground: "#223428", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 23,
+                oldName: "Taman Sister City",
+                newName: "Taman Seram",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Persimpangan Jl. LLRE Martadinata & Jl. Seram",
+                era: "Gemeente Bandung 1906 & Peta Kepulauan 1907",
+                fullStory: "Taman Sister City diresmikan pada 26 Juli 2024 di persimpangan Jalan LLRE Martadinata dan Jalan Seram sebagai simbol kerja sama internasional Kota Bandung. Namun, dari sudut pandang toponimi, penamaan berbahasa asing ini menggeser identitas lokal yang telah lama ada. Nama Jalan Seram sendiri memiliki akar sejarah kuat sejak pembentukan Gemeente Bandung pada 1906 dan rancangan peta tahun 1907 yang menetapkan tema nama kepulauan Nusantara bagi jalan-jalan di kawasan tersebut. Kajian mengusulkan perubahan nama menjadi Taman Seram.",
+                hotspotNote: "Simpul hijau persimpangan Riau (LLRE Martadinata) dan Jalan Seram.",
+                palette: { skyTop: "#164b31", skyMid: "#7ba88c", ground: "#243829", accent: "#f59e0b" },
+                photos: [
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 24,
+                oldName: "Taman Transformers",
+                newName: "Taman Cibeunying Utara",
+                category: "perubahan",
+                categoryLabel: "Pembaruan Toponimi",
+                location: "Koridor Utara Sungai Cibeunying",
+                era: "Tjibeunjing Plantsoen 1920 – Noord 1933",
+                fullStory: "Taman yang dipasangi patung robot Transformers pada Desember 2015 ini sebenarnya berakar dari era kolonial. Berdasarkan catatan koran De Preanger-bode, Sidang Dewan Gemeente Bandung pada 22 Desember 1920 menetapkan kawasan sabuk hijau alami ini bernama Tjibeunjing Plantsoen, yang pada tahun 1933 dibagi menjadi bagian utara (Noord) dan selatan (Zuid). Pasca-1950, namanya diindonesiakan menjadi Taman Cibeunying Utara. Untuk memulihkan memori sejarah serta identitas tata kota taman (tuinstad) Bandung, kajian merekomendasikan pengembalian nama menjadi Taman Cibeunying Utara.",
+                hotspotNote: "Sabuk hijau linier warisan Sidang Dewan Gemeente Bandung 22 Desember 1920.",
+                palette: { skyTop: "#0f452b", skyMid: "#6ca080", ground: "#1e3324", accent: "#E06A2B" },
+                photos: [
+                    "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"
+                ]
+            },
+            {
+                id: 25,
+                oldName: "Taman Cibeunying Selatan",
+                newName: "Taman Cibeunying Selatan (Dipertahankan)",
+                category: "tetap",
+                categoryLabel: "Nama Dipertahankan",
+                location: "Sepanjang Jl. Ciliwung (Cibeunying Selatan)",
+                era: "Tjibeunjing Plantsoen Zuid 1933 – Sentra Tanaman 1980-an",
+                fullStory: "Memiliki akar sejarah yang sama dengan bagian utaranya, taman linier di sepanjang Jalan Ciliwung ini bermula dari penetapan sabuk hijau kolonial Tjibeunjing Plantsoen pada 22 Desember 1920, yang kemudian terbagi menjadi Tjibeunjing Plantsoen Zuid pada tahun 1933. Setelah tahun 1950 namanya diubah menjadi Taman Cibeunying Selatan, dan pada dekade 1980-an dikembangkan Wali Kota Ateng Wahyudi menjadi sentra kios tanaman hias lintas generasi. Kajian merekomendasikan untuk mempertahankan nama Taman Cibeunying Selatan karena kesinambungan historisnya yang kuat.",
+                hotspotNote: "Taman linier rindang dan sentra flora tanaman hias bersejarah sejak era Wali Kota Ateng Wahyudi.",
+                palette: { skyTop: "#11472e", skyMid: "#72a384", ground: "#203425", accent: "#10b981" },
+                photos: [
+                    "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+                ]
+            }
+        ];
+
+        // State Variables
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let filteredParks = [...parksData];
+        let currentSlide = 0;
+        let activeParkIndex = 0;
+
+        // ==================== KEYWORD HIGHLIGHT HELPER ====================
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function highlightText(text, query) {
+            const safeText = escapeHtml(text);
+            const trimmed = (query || '').trim();
+            if (!trimmed) return safeText;
+            const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
+            return safeText.replace(regex, '<mark class="search-highlight">$1</mark>');
+        }
+
+        // ==================== PARALLAX & SCROLL REVEAL ENGINE ====================
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            const heroBg = document.getElementById('heroParallaxBg');
+            if (heroBg && scrollY < window.innerHeight * 1.2) {
+                heroBg.style.transform = `scale(1.08) translate3d(0, ${scrollY * 0.35}px, 0)`;
+            }
+
+            const header = document.getElementById('mainHeader');
+            if (scrollY > 60) {
+                header.classList.add('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+                header.classList.add('py-4');
+            }
+        }, { passive: true });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -40px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        function observeRevealElements() {
+            document.querySelectorAll('.reveal-card').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        // ==================== HORIZONTAL SLIDER RENDER & CONTROLS ====================
+        function getBadgeStyle(category) {
+            if (category === 'perubahan') {
+                return 'bg-bandung-orange/15 text-bandung-orange border-bandung-orange/30';
+            } else if (category === 'penggabungan') {
+                return 'bg-sky-600/15 text-sky-800 border-sky-600/30';
+            } else {
+                return 'bg-emerald-700/15 text-emerald-900 border-emerald-700/30';
+            }
+        }
+
+        function renderParks() {
+            const track = document.getElementById('parksTrack');
+            const sliderWrapper = document.getElementById('sliderSectionWrapper');
+            const emptyState = document.getElementById('emptyState');
+            const resultCountText = document.getElementById('resultCountText');
+            const dotsContainer = document.getElementById('sliderDotsContainer');
+
+            const trimmedSearch = currentSearch.trim();
+            const q = trimmedSearch.toLowerCase();
+
+            // Search across all filter-covered fields (newName, oldName, location, era, fullStory)
+            // with direct park name matches prioritized at the start
+            filteredParks = parksData
+                .filter(park => {
+                    const matchesCategory = currentFilter === 'all' || park.category === currentFilter;
+                    const matchesQuery = !q ||
+                        park.newName.toLowerCase().includes(q) ||
+                        park.oldName.toLowerCase().includes(q) ||
+                        park.location.toLowerCase().includes(q) ||
+                        park.era.toLowerCase().includes(q) ||
+                        park.fullStory.toLowerCase().includes(q);
+                    return matchesCategory && matchesQuery;
+                })
+                .sort((a, b) => {
+                    if (!q) return a.id - b.id;
+                    const aDirect = a.newName.toLowerCase().includes(q) || a.oldName.toLowerCase().includes(q);
+                    const bDirect = b.newName.toLowerCase().includes(q) || b.oldName.toLowerCase().includes(q);
+                    if (aDirect && !bDirect) return -1;
+                    if (!aDirect && bDirect) return 1;
+                    return a.id - b.id;
+                });
+
+            // Reset to Taman 1 on every search/filter update
+            currentSlide = 0;
+
+            resultCountText.innerHTML = `Menampilkan <strong>${filteredParks.length}</strong> dari <strong>25</strong> taman kota Bandung`;
+
+            if (filteredParks.length === 0) {
+                sliderWrapper.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            sliderWrapper.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // Highlight only when #searchInput is non-empty
+            const activeQuery = trimmedSearch;
+
+            track.innerHTML = filteredParks.map((park) => {
+                const numStr = String(park.id).padStart(2, '0');
+                const badgeClass = getBadgeStyle(park.category);
+
+                const highlightedLocation = highlightText(park.location, activeQuery);
+                const highlightedEra = highlightText(park.era, activeQuery);
+                const highlightedOldName = highlightText(park.oldName, activeQuery);
+                const highlightedNewName = highlightText(park.newName, activeQuery);
+                const highlightedStory = highlightText(park.fullStory, activeQuery);
+
+                return `
+                <article class="park-slide">
+                    <!-- Left Photo Column -->
+                    <div class="relative min-h-[260px] sm:min-h-[340px] lg:min-h-[430px] overflow-hidden bg-bandung-deep">
+                        <img src="${park.photos[0]}"
+                             alt="${escapeHtml(park.newName)}"
+                             draggable="false"
+                             onerror="this.src='https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}'"
+                             class="w-full h-full object-cover">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
+
+                        <!-- Number Badge -->
+                        <div class="absolute top-4 left-4 w-11 h-11 rounded-2xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-base flex items-center justify-center border border-white/20 shadow-lg">
+                            ${numStr}
+                        </div>
+
+                        <!-- 360 Interactive Floating Button -->
+                        <button onclick="openParkModal(${park.id - 1}, '360')"
+                                class="pulse-ring absolute bottom-4 right-4 px-4 py-2.5 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-xs font-bold shadow-xl flex items-center gap-2 transition-transform hover:scale-105">
+                            <i class="fa-solid fa-vr-cardboard text-sm"></i>
+                            <span>Video 360°</span>
+                        </button>
+
+                        <!-- Location Tag Bottom Left -->
+                        <div class="absolute bottom-4 left-4 right-32 text-white">
+                            <p class="text-[11px] text-white/90 flex items-center gap-1.5 truncate">
+                                <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
+                                <span class="truncate">${highlightedLocation}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Content Column -->
+                    <div class="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                        <div>
+                            <!-- Meta Badges -->
+                            <div class="flex flex-wrap items-center gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                                    ${escapeHtml(park.categoryLabel)}
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-bandung-ivory text-bandung-charcoal/80 border border-bandung-sage/20">
+                                    <i class="fa-regular fa-clock mr-1 text-bandung-forest"></i>${highlightedEra}
+                                </span>
+                            </div>
+
+                            <!-- Name Transformation Display -->
+                            <div class="mb-4">
+                                <div class="text-xs sm:text-sm text-bandung-charcoal/60 font-medium flex items-center gap-2 mb-1">
+                                    <span>Nama Sebelumnya:</span>
+                                    <span class="line-through decoration-bandung-orange/70 font-semibold text-bandung-charcoal/80">${highlightedOldName}</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-bandung-forest">
+                                    ${highlightedNewName}
+                                </h3>
+                            </div>
+
+                            <!-- Historical Narrative -->
+                            <p class="text-sm sm:text-[15px] text-bandung-charcoal/85 leading-relaxed mb-6">
+                                ${highlightedStory}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Action Bar -->
+                        <div class="pt-5 border-t border-bandung-sage/20 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button onclick="openParkModal(${park.id - 1}, '360')"
+                                        class="px-5 py-2.5 rounded-xl bg-bandung-forest hover:bg-bandung-deep text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-street-view text-bandung-orange"></i>
+                                    <span>Tur Virtual 360° & Galeri</span>
+                                </button>
+                                <button onclick="openParkModal(${park.id - 1}, 'gallery')"
+                                        class="px-4 py-2.5 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+                                    <i class="fa-regular fa-images"></i>
+                                    <span>Foto (${park.photos.length})</span>
+                                </button>
+                            </div>
+
+                            <span class="text-xs font-semibold text-bandung-charcoal/55">
+                                Kajian Toponimi #${numStr}/25
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            // Build Pagination Dots matching filteredParks length
+            dotsContainer.innerHTML = filteredParks.map((park, idx) => `
+                <button onclick="goToSlide(${idx})"
+                        aria-label="Ke Taman ${idx + 1}: ${escapeHtml(park.newName)}"
+                        title="Taman ${idx + 1} - ${escapeHtml(park.newName)}"
+                        class="slider-dot h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-bandung-forest' : 'w-2.5 bg-bandung-sage/45 hover:bg-bandung-orange'}">
+                </button>
+            `).join('');
+
+            updateSliderUI();
+        }
+
+        function goToSlide(index) {
+            if (filteredParks.length === 0) return;
+            currentSlide = Math.max(0, Math.min(index, filteredParks.length - 1));
+            updateSliderUI();
+        }
+
+        function moveSlide(step) {
+            goToSlide(currentSlide + step);
+        }
+
+        function updateSliderUI() {
+            const track = document.getElementById('parksTrack');
+            const counterBadge = document.getElementById('sliderCounterBadge');
+            const prevBtn = document.getElementById('sliderPrevBtn');
+            const nextBtn = document.getElementById('sliderNextBtn');
+            const floatingPrevBtn = document.getElementById('floatingPrevBtn');
+            const floatingNextBtn = document.getElementById('floatingNextBtn');
+            const prevPreviewHint = document.getElementById('prevParkPreviewHint');
+            const prevParkNameText = document.getElementById('prevParkNameText');
+            const nextPreviewHint = document.getElementById('nextParkPreviewHint');
+            const nextParkNameText = document.getElementById('nextParkNameText');
+            const slideCueBanner = document.getElementById('slideCueBanner');
+
+            const total = filteredParks.length;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            counterBadge.textContent = `Taman ${currentSlide + 1} / ${total}`;
+
+            const atStart = currentSlide === 0;
+            const atEnd = currentSlide >= total - 1;
+
+            prevBtn.disabled = atStart;
+            floatingPrevBtn.disabled = atStart;
+            nextBtn.disabled = atEnd;
+            floatingNextBtn.disabled = atEnd;
+
+            if (total <= 1) {
+                prevPreviewHint.classList.add('hidden');
+                nextPreviewHint.classList.add('hidden');
+                slideCueBanner.classList.add('hidden');
+            } else {
+                slideCueBanner.classList.remove('hidden');
+
+                if (!atStart) {
+                    prevPreviewHint.classList.remove('hidden');
+                    prevPreviewHint.classList.add('sm:inline-flex');
+                    prevParkNameText.textContent = filteredParks[currentSlide - 1].newName;
+                } else {
+                    prevPreviewHint.classList.add('hidden');
+                    prevPreviewHint.classList.remove('sm:inline-flex');
+                }
+
+                if (!atEnd) {
+                    nextPreviewHint.classList.remove('hidden');
+                    nextParkNameText.textContent = filteredParks[currentSlide + 1].newName;
+                } else {
+                    nextPreviewHint.classList.remove('hidden');
+                    nextParkNameText.textContent = `Akhir Daftar (Kembali ke ${filteredParks[0].newName})`;
+                }
+            }
+
+            document.querySelectorAll('.slider-dot').forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.classList.remove('w-2.5', 'bg-bandung-sage/45');
+                    dot.classList.add('w-7', 'bg-bandung-forest');
+                } else {
+                    dot.classList.remove('w-7', 'bg-bandung-forest');
+                    dot.classList.add('w-2.5', 'bg-bandung-sage/45');
+                }
+            });
+        }
+
+        // Mouse Drag & Touch Swipe Support on Horizontal Slider
+        (function setupSliderSwipe() {
+            const viewport = document.getElementById('sliderViewport');
+            const track = document.getElementById('parksTrack');
+            let isDown = false;
+            let startX = 0;
+
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button, a')) return;
+                isDown = true;
+                startX = e.clientX;
+                track.classList.add('is-dragging');
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDown) return;
+                const diff = e.clientX - startX;
+                const width = viewport.clientWidth || 1;
+                const percentOffset = (diff / width) * 100;
+                track.style.transform = `translateX(${-(currentSlide * 100) + percentOffset}%)`;
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDown) return;
+                isDown = false;
+                track.classList.remove('is-dragging');
+                const diff = e.clientX - startX;
+                if (diff < -60 && currentSlide < filteredParks.length - 1) {
+                    moveSlide(1);
+                } else if (diff > 60 && currentSlide > 0) {
+                    moveSlide(-1);
+                } else {
+                    updateSliderUI();
+                }
+            });
+        })();
+
+        // Filter & Search Event Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-bandung-forest', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-bandung-ivory', 'text-bandung-charcoal');
+                });
+                btn.classList.remove('bg-bandung-ivory', 'text-bandung-charcoal');
+                btn.classList.add('bg-bandung-forest', 'text-white', 'shadow-sm');
+
+                currentFilter = btn.dataset.filter;
+                renderParks();
+            });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !currentSearch);
+            renderParks();
+        });
+
+        function clearSearch() {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            renderParks();
+        }
+
+        function resetAllFilters() {
+            clearSearch();
+            document.querySelector('.filter-btn[data-filter="all"]').click();
+        }
+
+        // ==================== THREE.JS INTERACTIVE 360° SPHERICAL VIEWER ====================
+        let scene, camera, renderer, sphereMesh, animationFrameId;
+        let isUserInteracting = false;
+        let onPointerDownMouseX = 0, onPointerDownMouseY = 0;
+        let lon = 0, onPointerDownLon = 0;
+        let lat = 0, onPointerDownLat = 0;
+        let autoRotate360 = true;
+        let simulatedVideoSeconds = 14;
+        let videoTimerInterval = null;
+
+        function generateEquirectangularParkTexture(park) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 2048;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            skyGrad.addColorStop(0, '#072416');
+            skyGrad.addColorStop(0.28, park.palette.skyTop);
+            skyGrad.addColorStop(0.50, park.palette.skyMid);
+            skyGrad.addColorStop(0.54, park.palette.ground);
+            skyGrad.addColorStop(1, '#0c1710');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const sunX = 480;
+            const sunY = 390;
+            const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 380);
+            sunGlow.addColorStop(0, 'rgba(255, 248, 220, 0.85)');
+            sunGlow.addColorStop(0.3, 'rgba(253, 224, 150, 0.35)');
+            sunGlow.addColorStop(1, 'rgba(253, 224, 150, 0)');
+            ctx.fillStyle = sunGlow;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(13, 55, 35, 0.65)';
+            ctx.beginPath();
+            ctx.moveTo(0, 520);
+            for (let x = 0; x <= canvas.width; x += 32) {
+                const h = Math.sin(x * 0.004) * 35 + Math.cos(x * 0.011) * 18;
+                ctx.lineTo(x, 495 - h);
+            }
+            ctx.lineTo(canvas.width, 550);
+            ctx.lineTo(0, 550);
+            ctx.closePath();
+            ctx.fill();
+
+            const seedOffset = park.id * 37;
+            for (let i = 0; i < 42; i++) {
+                const tx = ((i * 197 + seedOffset) % canvas.width);
+                const treeScale = 0.7 + ((i * 13) % 10) * 0.08;
+                const trunkW = 14 * treeScale;
+                const trunkH = 260 * treeScale;
+                const baseY = 535 + ((i * 7) % 35);
+
+                ctx.fillStyle = i % 2 === 0 ? '#18241c' : '#212e24';
+                ctx.fillRect(tx - trunkW / 2, baseY - trunkH, trunkW, trunkH);
+
+                ctx.fillStyle = i % 3 === 0 ? 'rgba(15, 76, 47, 0.82)' : 'rgba(26, 98, 62, 0.78)';
+                ctx.beginPath();
+                ctx.arc(tx, baseY - trunkH, 75 * treeScale, 0, Math.PI * 2);
+                ctx.arc(tx - 45 * treeScale, baseY - trunkH + 25 * treeScale, 55 * treeScale, 0, Math.PI * 2);
+                ctx.arc(tx + 45 * treeScale, baseY - trunkH + 25 * treeScale, 55 * treeScale, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = 'rgba(38, 46, 40, 0.85)';
+            ctx.fillRect(0, 545, canvas.width, 140);
+
+            for (let b = 0; b < 6; b++) {
+                const bx = 220 + b * 320;
+                ctx.fillStyle = park.palette.accent;
+                ctx.fillRect(bx, 560, 44, 22);
+                ctx.fillRect(bx + 6, 582, 6, 16);
+                ctx.fillRect(bx + 32, 582, 6, 16);
+            }
+
+            ctx.fillStyle = 'rgba(245, 242, 235, 0.75)';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`• ${park.newName.toUpperCase()} • DPKP KOTA BANDUNG (360° VIRTUAL VIEW) •`, canvas.width / 2, 645);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+            return texture;
+        }
+
+        function init360Viewer(park) {
+            const container = document.getElementById('panoCanvasContainer');
+            if (!container) return;
+
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            container.innerHTML = '';
+
+            const width = container.clientWidth || 800;
+            const height = container.clientHeight || 420;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, width / height, 1, 1100);
+            camera.target = new THREE.Vector3(0, 0, 0);
+
+            const geometry = new THREE.SphereGeometry(500, 60, 40);
+            geometry.scale(-1, 1, 1);
+
+            const texture = generateEquirectangularParkTexture(park);
+            const material = new THREE.MeshBasicMaterial({ map: texture });
+            sphereMesh = new THREE.Mesh(geometry, material);
+            scene.add(sphereMesh);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(width, height);
+            container.appendChild(renderer.domElement);
+
+            const domEl = renderer.domElement;
+
+            domEl.addEventListener('pointerdown', (e) => {
+                isUserInteracting = true;
+                onPointerDownMouseX = e.clientX;
+                onPointerDownMouseY = e.clientY;
+                onPointerDownLon = lon;
+                onPointerDownLat = lat;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isUserInteracting) return;
+                lon = (onPointerDownMouseX - e.clientX) * 0.18 + onPointerDownLon;
+                lat = (e.clientY - onPointerDownMouseY) * 0.18 + onPointerDownLat;
+            });
+
+            window.addEventListener('pointerup', () => {
+                isUserInteracting = false;
+            });
+
+            domEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoomCamera360(e.deltaY * 0.03);
+            }, { passive: false });
+
+            animate360();
+        }
+
+        function animate360() {
+            animationFrameId = requestAnimationFrame(animate360);
+
+            if (autoRotate360 && !isUserInteracting) {
+                lon += 0.12;
+            }
+
+            lat = Math.max(-45, Math.min(45, lat));
+            const phi = THREE.MathUtils.degToRad(90 - lat);
+            const theta = THREE.MathUtils.degToRad(lon);
+
+            camera.target.x = 500 * Math.sin(phi) * Math.cos(theta);
+            camera.target.y = 500 * Math.cos(phi);
+            camera.target.z = 500 * Math.sin(phi) * Math.sin(theta);
+
+            camera.lookAt(camera.target);
+            renderer.render(scene, camera);
+
+            const normalizedDeg = Math.round(((lon % 360) + 360) % 360);
+            const directions = ['UTARA', 'TIMUR LAUT', 'TIMUR', 'TENGGARA', 'SELATAN', 'BARAT DAYA', 'BARAT', 'BARAT LAUT'];
+            const dirLabel = directions[Math.round(normalizedDeg / 45) % 8];
+            const angleDisplay = document.getElementById('panoAngleDisplay');
+            const compassNeedle = document.getElementById('compassNeedle');
+            if (angleDisplay) angleDisplay.textContent = `${normalizedDeg}° ${dirLabel}`;
+            if (compassNeedle) compassNeedle.style.transform = `rotate(${normalizedDeg}deg)`;
+        }
+
+        function toggleAutoRotate360() {
+            autoRotate360 = !autoRotate360;
+            const icon = document.getElementById('play360Icon');
+            const label = document.getElementById('play360Label');
+            if (autoRotate360) {
+                icon.className = 'fa-solid fa-pause';
+                label.textContent = 'Putar 360°';
+            } else {
+                icon.className = 'fa-solid fa-play';
+                label.textContent = 'Lanjut 360°';
+            }
+        }
+
+        function resetCamera360() {
+            lon = 0;
+            lat = 0;
+            if (camera) {
+                camera.fov = 75;
+                camera.updateProjectionMatrix();
+            }
+        }
+
+        function zoomCamera360(delta) {
+            if (!camera) return;
+            camera.fov = THREE.MathUtils.clamp(camera.fov + delta, 40, 95);
+            camera.updateProjectionMatrix();
+        }
+
+        // ==================== MODAL MANAGEMENT ====================
+        function openParkModal(index, initialTab = '360') {
+            activeParkIndex = index;
+            const park = parksData[index];
+            const modal = document.getElementById('parkModal');
+
+            document.getElementById('modalNumberBadge').textContent = `#${String(park.id).padStart(2, '0')}`;
+            document.getElementById('modalTitle').textContent = park.newName;
+            document.getElementById('modalStatusPill').textContent = park.categoryLabel;
+            document.getElementById('modalOldName').textContent = `Nama Sebelumnya: ${park.oldName}`;
+            document.getElementById('modalLocationText').textContent = park.location;
+            document.getElementById('modalNarrativeHeading').textContent = `Sejarah & Toponimi ${park.newName}`;
+            document.getElementById('modalFullStory').textContent = park.fullStory;
+            document.getElementById('hotspotText').textContent = park.hotspotNote;
+
+            const galleryGrid = document.getElementById('modalGalleryGrid');
+            galleryGrid.innerHTML = park.photos.map((photoUrl, pIdx) => `
+                <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-bandung-ivory border border-bandung-sage/25 shadow-sm">
+                    <img src="${photoUrl}"
+                         alt="${escapeHtml(park.newName)} - Foto ${pIdx + 1}"
+                         onerror="this.src='https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-white text-xs">
+                        <p class="font-semibold">${escapeHtml(park.newName)}</p>
+                        <p class="text-white/75 text-[11px]">Dokumentasi RTH #${pIdx + 1} • DPKP Kota Bandung</p>
+                    </div>
+                </div>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            switchModalTab(initialTab);
+            lon = 0;
+            lat = 0;
+            autoRotate360 = true;
+            setTimeout(() => {
+                init360Viewer(park);
+            }, 60);
+
+            clearInterval(videoTimerInterval);
+            simulatedVideoSeconds = 12;
+            videoTimerInterval = setInterval(() => {
+                if (autoRotate360) {
+                    simulatedVideoSeconds = (simulatedVideoSeconds + 1) % 90;
+                    const mins = String(Math.floor(simulatedVideoSeconds / 60)).padStart(2, '0');
+                    const secs = String(simulatedVideoSeconds % 60).padStart(2, '0');
+                    const timerEl = document.getElementById('videoTimerDisplay');
+                    const progEl = document.getElementById('video360Progress');
+                    if (timerEl) timerEl.textContent = `${mins}:${secs} / 01:30`;
+                    if (progEl) progEl.style.width = `${(simulatedVideoSeconds / 90) * 100}%`;
+                }
+            }, 1000);
+        }
+
+        function openFirst360() {
+            openParkModal(0, '360');
+        }
+
+        function switchModalTab(tab) {
+            const tab360Btn = document.getElementById('tab360Btn');
+            const tabGalleryBtn = document.getElementById('tabGalleryBtn');
+            const view360Section = document.getElementById('view360Section');
+            const viewGallerySection = document.getElementById('viewGallerySection');
+
+            if (tab === '360') {
+                tab360Btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-bandung-forest text-white flex items-center gap-2 transition-all';
+                tabGalleryBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-bandung-charcoal hover:bg-bandung-ivory flex items-center gap-2 transition-all';
+                view360Section.classList.remove('hidden');
+                viewGallerySection.classList.add('hidden');
+                if (renderer) {
+                    const container = document.getElementById('panoCanvasContainer');
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            } else {
+                tabGalleryBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-bandung-forest text-white flex items-center gap-2 transition-all';
+                tab360Btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-bandung-charcoal hover:bg-bandung-ivory flex items-center gap-2 transition-all';
+                viewGallerySection.classList.remove('hidden');
+                view360Section.classList.add('hidden');
+            }
+        }
+
+        function navigateModal(step) {
+            const nextIndex = (activeParkIndex + step + parksData.length) % parksData.length;
+            openParkModal(nextIndex, '360');
+        }
+
+        function closeParkModal() {
+            const modal = document.getElementById('parkModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            clearInterval(videoTimerInterval);
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        }
+
+        document.getElementById('parkModal').addEventListener('click', (e) => {
+            if (e.target.id === 'parkModal') closeParkModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('parkModal');
+            if (!modal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeParkModal();
+                if (e.key === 'ArrowRight') navigateModal(1);
+                if (e.key === 'ArrowLeft') navigateModal(-1);
+            } else if (document.activeElement.tagName !== 'INPUT') {
+                if (e.key === 'ArrowRight') moveSlide(1);
+                if (e.key === 'ArrowLeft') moveSlide(-1);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('panoCanvasContainer');
+            if (renderer && camera && container && container.clientWidth > 0) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderParks();
+            observeRevealElements();
+        });
+    </script>
+</body>
+</html>
