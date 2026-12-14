@@ -60,6 +60,33 @@
             background: #E06A2B;
         }
 
+        /* Hide Visual Scrollbar on Chip Filter Bar while Keeping Scroll/Drag Functionality */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        /* Slim Internal Story Scrollbar */
+        .story-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .story-scroll::-webkit-scrollbar-track {
+            background: rgba(143, 162, 130, 0.12);
+            border-radius: 9999px;
+        }
+        .story-scroll::-webkit-scrollbar-thumb {
+            background: rgba(13, 76, 47, 0.35);
+            border-radius: 9999px;
+        }
+        .story-scroll::-webkit-scrollbar-thumb:hover {
+            background: #E06A2B;
+        }
+
         /* Search Keyword Highlight Style (Forest & Cream Theme) */
         mark.search-highlight {
             background-color: #FEF08A;
@@ -98,15 +125,43 @@
             background-position: 0 0, 16px 16px;
         }
 
-        /* Horizontal Slider Core Styling */
+        /* ==================== VIEWPORT-FIT WORKSPACE (PORTRAIT & LANDSCAPE) ==================== */
+        #catalogWorkspace {
+            height: calc(100dvh - 4.5rem);
+            min-height: 460px;
+            max-height: 920px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sliderSectionWrapper {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sliderCardFrame {
+            flex: 1 1 0%;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
         #sliderViewport {
+            flex: 1 1 0%;
+            min-height: 0;
             overflow: hidden;
             touch-action: pan-y;
             user-select: none;
+            display: flex;
         }
 
         #parksTrack {
             display: flex;
+            width: 100%;
+            height: 100%;
             transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
@@ -115,20 +170,58 @@
             transition: none;
         }
 
+        /* Default Landscape Layout: Photo Left (40%), Content Right (60%) */
         .park-slide {
             min-width: 100%;
             width: 100%;
+            height: 100%;
             flex-shrink: 0;
             display: grid;
-            grid-template-columns: 42% 58%;
-            min-height: 430px;
+            grid-template-columns: 40% 60%;
+            grid-template-rows: 1fr;
             background: #ffffff;
+            overflow: hidden;
         }
 
-        @media (max-width: 1023px) {
+        .park-slide-media {
+            position: relative;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .park-slide-body {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* Portrait Mode & Narrow Screens: Photo Top, Content Bottom */
+        @media (orientation: portrait), (max-width: 820px) {
+            #catalogWorkspace {
+                height: calc(100dvh - 4.25rem);
+                min-height: 500px;
+            }
+
             .park-slide {
                 grid-template-columns: 1fr;
-                min-height: auto;
+                grid-template-rows: clamp(145px, 26dvh, 240px) minmax(0, 1fr);
+            }
+
+            .park-slide-media {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        /* Short Landscape Screens (e.g., Mobile Landscape / Compact Laptops) */
+        @media (orientation: landscape) and (max-height: 540px) {
+            #catalogWorkspace {
+                height: calc(100dvh - 3.75rem);
+                min-height: 340px;
             }
         }
 
@@ -174,8 +267,8 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <!-- Brand Identity Pemkot Bandung & DPKP -->
             <a href="#hero" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg group-hover:bg-bandung-orange transition-colors">
-                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg group-hover:bg-bandung-orange transition-colors">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 7c-2.5 2.5-3.5 5.5-2 8.5 1.5 1.5 3.5 1.5 5 0 1.5-3 .5-6-3-8.5z"/>
                     </svg>
@@ -193,8 +286,8 @@
             <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
                 <a href="#hero" class="hover:text-bandung-orange transition-colors">Beranda</a>
                 <a href="#profil-dpkp" class="hover:text-bandung-orange transition-colors">Profil DPKP</a>
-                <a href="#kajian-toponimi" class="hover:text-bandung-orange transition-colors">25 Taman Toponimi</a>
-                <a href="#kajian-toponimi" onclick="openFirst360()" class="px-4 py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white font-semibold shadow-md transition-all flex items-center gap-2">
+                <a href="#catalogWorkspace" class="hover:text-bandung-orange transition-colors">25 Taman Toponimi</a>
+                <a href="#catalogWorkspace" onclick="openFirst360()" class="px-4 py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white font-semibold shadow-md transition-all flex items-center gap-2">
                     <i class="fa-solid fa-vr-cardboard"></i>
                     <span>Jelajah 360°</span>
                 </a>
@@ -211,7 +304,7 @@
             <div class="flex flex-col gap-3 text-sm font-medium">
                 <a href="#hero" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Beranda</a>
                 <a href="#profil-dpkp" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Profil DPKP & Bidang Taman</a>
-                <a href="#kajian-toponimi" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Direktori 25 Taman Toponimi</a>
+                <a href="#catalogWorkspace" class="py-2 px-3 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">Direktori 25 Taman Toponimi</a>
                 <button onclick="toggleMobileMenu(); openFirst360();" class="mt-1 py-2.5 px-4 rounded-xl bg-bandung-orange text-white font-semibold flex items-center justify-center gap-2">
                     <i class="fa-solid fa-street-view"></i> Mulai Tur Virtual 360°
                 </button>
@@ -241,11 +334,11 @@
             </h1>
 
             <p class="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-white/90 font-normal leading-relaxed mb-10">
-                Merawat warisan taman kota bandung (<em>Tuinstad</em>) dan menghadirkan jati diri sejarah melalui pembaruan penamaan <strong>25 Taman Kota Bandung</strong> berbasis kajian toponimi.
+                Merawat warisan kota taman (<em>Tuinstad</em>) dan mengembalikan jati diri sejarah melalui pembaruan penamaan <strong>25 Taman Kota Bandung</strong> berbasis kajian toponimi, lengkap dengan dokumentasi visual serta tur interaktif <strong>360 derajat</strong>.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-                <a href="#kajian-toponimi" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-bandung-orange hover:bg-orange-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-orange-950/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                <a href="#catalogWorkspace" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-bandung-orange hover:bg-orange-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-orange-950/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
                     <i class="fa-solid fa-tree"></i>
                     <span>Jelajahi 25 Taman Kota</span>
                 </a>
@@ -363,146 +456,149 @@
         </div>
     </section>
 
-    <!-- ==================== 3. DIREKTORI & KAJIAN TOPONIMI 25 TAMAN (HORIZONTAL SLIDER) ==================== -->
-    <section id="kajian-toponimi" class="py-16 sm:py-24 px-4 sm:px-8 topo-pattern relative">
+    <!-- ==================== 3. DIREKTORI & KAJIAN TOPONIMI 25 TAMAN (100dvh VIEWPORT-FIT) ==================== -->
+    <section id="kajian-toponimi" class="pt-14 sm:pt-16 pb-6 px-3 sm:px-6 lg:px-8 topo-pattern relative">
         <div class="max-w-7xl mx-auto">
-            <!-- Section Heading -->
-            <div class="text-center max-w-3xl mx-auto mb-10 reveal-card">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-bandung-forest/10 text-bandung-forest text-xs font-bold uppercase tracking-widest mb-3">
+            <!-- Section Heading (Compact Above Viewport Workspace) -->
+            <div class="text-center max-w-3xl mx-auto mb-6 reveal-card">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-bandung-forest/10 text-bandung-forest text-xs font-bold uppercase tracking-widest mb-2">
                     Katalog Interaktif 25 Taman Kota
                 </span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bandung-forest mb-4">
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-bandung-forest mb-2">
                     Transformasi Nama & Sejarah Toponimi Taman
                 </h2>
-                <p class="text-bandung-charcoal/80 text-base sm:text-lg">
-                    Geser kartu ke samping atau gunakan tombol navigasi untuk menelusuri jejak sejarah ke-25 taman kota Bandung. Klik <strong>"Tur Virtual 360° & Galeri"</strong> pada setiap kartu.
+                <p class="text-bandung-charcoal/80 text-xs sm:text-sm">
+                    Geser kartu atau gunakan navigasi untuk menelusuri 25 taman kota Bandung dan buka <strong>Tur Virtual 360° & Galeri</strong>.
                 </p>
             </div>
 
-            <!-- Interactive Search & Filter Bar -->
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-lg border border-bandung-sage/25 mb-8">
-                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-                    <!-- Search Input -->
-                    <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-bandung-charcoal/45"></i>
-                        <input type="text" id="searchInput" placeholder="Cari nama taman baru, nama lama, jalan, atau sejarah (misal: Merdeka, Balubur, Pieterspark, Cisangkuy)..."
-                               class="w-full pl-11 pr-10 py-3 rounded-2xl bg-bandung-ivory/70 border border-bandung-sage/30 focus:outline-none focus:border-bandung-forest focus:bg-white text-sm transition-all">
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-bandung-charcoal/50 hover:text-bandung-orange">
-                            <i class="fa-solid fa-circle-xmark"></i>
-                        </button>
+            <!-- FULL-VIEWPORT WORKSPACE: Search Box + Control Bar + Park Card + Dots Fit in 100dvh -->
+            <div id="catalogWorkspace" class="scroll-mt-[4.25rem]">
+
+                <!-- 1. Compact Interactive Search & Filter Bar -->
+                <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 shadow-md border border-bandung-sage/25 mb-2.5 shrink-0">
+                    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
+                        <!-- Search Input -->
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bandung-charcoal/45 text-xs sm:text-sm"></i>
+                            <input type="text" id="searchInput" placeholder="Cari nama taman baru, nama lama, jalan, atau sejarah (misal: Merdeka, Balubur, Cisangkuy)..."
+                                   class="w-full pl-9 pr-9 py-2 rounded-xl bg-bandung-ivory/70 border border-bandung-sage/30 focus:outline-none focus:border-bandung-forest focus:bg-white text-xs sm:text-sm transition-all">
+                            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-bandung-charcoal/50 hover:text-bandung-orange">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- Category Filter Pills: Scrollable/Draggable without Visual Scrollbar -->
+                        <div id="filterButtons" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pr-4 lg:pr-0 shrink-0 cursor-grab select-none">
+                            <button data-filter="all" class="filter-btn active whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-bandung-forest text-white shadow-sm transition-all">
+                                Semua (25)
+                            </button>
+                            <button data-filter="perubahan" class="filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                                Pembaruan Toponimi (20)
+                            </button>
+                            <button data-filter="penggabungan" class="filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                                Penggabungan (3)
+                            </button>
+                            <button data-filter="tetap" class="filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
+                                Dipertahankan (2)
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Category Filter Pills -->
-                    <div class="flex flex-wrap items-center gap-2" id="filterButtons">
-                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-forest text-white shadow-sm transition-all">
-                            Semua (25)
-                        </button>
-                        <button data-filter="perubahan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
-                            Pembaruan Toponimi (20)
-                        </button>
-                        <button data-filter="penggabungan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
-                            Penggabungan Kawasan (3)
-                        </button>
-                        <button data-filter="tetap" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-bandung-ivory text-bandung-charcoal hover:bg-bandung-sage/20 transition-all">
-                            Nama Dipertahankan (2)
-                        </button>
-                    </div>
-                </div>
+                    <!-- Result Counter & Slide Indicator Cue -->
+                    <div class="mt-2 pt-2 border-t border-bandung-sage/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-bandung-charcoal/70">
+                        <span id="resultCountText">Menampilkan <strong>25</strong> dari <strong>25</strong> taman kota Bandung</span>
 
-                <!-- Result Counter & Slide Indicator Cue -->
-                <div class="mt-3 pt-3 border-t border-bandung-sage/15 flex flex-wrap items-center justify-between gap-2 text-xs text-bandung-charcoal/70">
-                    <span id="resultCountText">Menampilkan <strong>25</strong> dari <strong>25</strong> taman kota Bandung</span>
-
-                    <div class="flex items-center gap-3">
-                        <span id="slideCueBanner" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bandung-orange/15 text-bandung-orange font-bold">
+                        <span id="slideCueBanner" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-bandung-orange/15 text-bandung-orange font-bold">
                             <i class="fa-solid fa-arrows-left-right"></i>
                             <span>Geser / Klik Panah untuk Taman Berikutnya</span>
                             <i class="fa-solid fa-chevron-right animate-nudge"></i>
                         </span>
                     </div>
                 </div>
-            </div>
 
-            <!-- HORIZONTAL SLIDER WRAPPER -->
-            <div id="sliderSectionWrapper" class="relative">
+                <!-- 2. HORIZONTAL SLIDER WRAPPER (Fills Remaining Viewport Height) -->
+                <div id="sliderSectionWrapper">
 
-                <!-- Top Slider Bar: Taman Position + Next Park Sign + Prev/Next Buttons -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span id="sliderCounterBadge" class="px-3.5 py-1.5 rounded-full bg-bandung-forest text-white text-xs sm:text-sm font-bold shadow-sm">
-                            Taman 1 / 25
-                        </span>
-                        <span id="prevParkPreviewHint" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/70 bg-white/85 px-3 py-1.5 rounded-full border border-bandung-sage/25">
-                            <i class="fa-solid fa-arrow-left text-bandung-forest"></i>
-                            <span>Sebelumnya:</span>
-                            <strong id="prevParkNameText" class="text-bandung-forest">-</strong>
-                        </span>
-                        <span id="nextParkPreviewHint" class="inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/75 bg-white/90 px-3 py-1.5 rounded-full border border-bandung-sage/25">
-                            <span>Berikutnya:</span>
-                            <strong id="nextParkNameText" class="text-bandung-forest">Taman Merdeka</strong>
-                            <i class="fa-solid fa-arrow-right text-bandung-orange animate-nudge"></i>
-                        </span>
-                    </div>
+                    <!-- Top Slider Control Bar: Taman Position + Next Park Sign + Prev/Next Buttons -->
+                    <div class="flex items-center justify-between gap-2 mb-2 px-0.5 shrink-0">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span id="sliderCounterBadge" class="px-3 py-1 rounded-full bg-bandung-forest text-white text-xs font-bold shadow-sm shrink-0">
+                                Taman 1 / 25
+                            </span>
+                            <span id="prevParkPreviewHint" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/70 bg-white/85 px-2.5 py-1 rounded-full border border-bandung-sage/25 truncate">
+                                <i class="fa-solid fa-arrow-left text-bandung-forest"></i>
+                                <span>Sebelumnya:</span>
+                                <strong id="prevParkNameText" class="text-bandung-forest truncate">-</strong>
+                            </span>
+                            <span id="nextParkPreviewHint" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-bandung-charcoal/75 bg-white/90 px-2.5 py-1 rounded-full border border-bandung-sage/25 truncate">
+                                <span>Berikutnya:</span>
+                                <strong id="nextParkNameText" class="text-bandung-forest truncate">Taman Merdeka</strong>
+                                <i class="fa-solid fa-arrow-right text-bandung-orange animate-nudge"></i>
+                            </span>
+                        </div>
 
-                    <div class="flex items-center gap-2">
-                        <button id="sliderPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
-                                class="px-3.5 py-2 rounded-xl bg-white hover:bg-bandung-forest text-bandung-forest hover:text-white border border-bandung-sage/30 shadow-sm text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none">
-                            <i class="fa-solid fa-chevron-left"></i>
-                            <span>Sebelumnya</span>
-                        </button>
-                        <button id="sliderNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
-                                class="px-3.5 py-2 rounded-xl bg-bandung-forest hover:bg-bandung-orange text-white shadow-sm text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none">
-                            <span>Berikutnya</span>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Main Slider Viewport (1 full-width card per slide + edge navigation arrows) -->
-                <div class="relative">
-                    <!-- Floating Left Edge Arrow -->
-                    <button id="floatingPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
-                            class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white hover:bg-bandung-orange text-bandung-forest hover:text-white shadow-xl border border-bandung-sage/30 items-center justify-center text-base transition-all disabled:opacity-30 disabled:pointer-events-none">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-
-                    <!-- Floating Right Edge Arrow -->
-                    <button id="floatingNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
-                            class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-bandung-orange hover:bg-orange-600 text-white shadow-xl border-2 border-white items-center justify-center text-base transition-all disabled:opacity-30 disabled:pointer-events-none">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-
-                    <!-- Overflow Hidden Track Container -->
-                    <div id="sliderViewport" class="rounded-3xl shadow-xl border border-bandung-sage/25 bg-white">
-                        <div id="parksTrack">
-                            <!-- 25 Full-Width Slides injected dynamically -->
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="sliderPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
+                                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-bandung-forest text-bandung-forest hover:text-white border border-bandung-sage/30 shadow-sm text-xs font-bold flex items-center gap-1 transition-all disabled:opacity-40 disabled:pointer-events-none">
+                                <i class="fa-solid fa-chevron-left"></i>
+                                <span>Sebelumnya</span>
+                            </button>
+                            <button id="sliderNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
+                                    class="px-3 py-1.5 rounded-xl bg-bandung-forest hover:bg-bandung-orange text-white shadow-sm text-xs font-bold flex items-center gap-1 transition-all disabled:opacity-40 disabled:pointer-events-none">
+                                <span>Berikutnya</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Bottom Pagination Dots & Quick Jump Bar -->
-                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/90 backdrop-blur-sm px-5 py-3.5 rounded-2xl border border-bandung-sage/25 shadow-sm">
-                    <div id="sliderDotsContainer" class="flex flex-wrap items-center justify-center gap-1.5">
-                        <!-- Pagination dots injected dynamically -->
+                    <!-- Main Slider Card Frame (Flex-1 so Card Fits Remaining Height) -->
+                    <div id="sliderCardFrame">
+                        <!-- Floating Left Edge Arrow (Accessible in Both Portrait & Landscape) -->
+                        <button id="floatingPrevBtn" onclick="moveSlide(-1)" aria-label="Taman Sebelumnya"
+                                class="flex absolute left-2 md:-left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/95 hover:bg-bandung-orange text-bandung-forest hover:text-white shadow-lg border border-bandung-sage/30 items-center justify-center text-sm transition-all disabled:opacity-30 disabled:pointer-events-none">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <!-- Floating Right Edge Arrow (Accessible in Both Portrait & Landscape) -->
+                        <button id="floatingNextBtn" onclick="moveSlide(1)" aria-label="Taman Berikutnya"
+                                class="flex absolute right-2 md:-right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-bandung-orange hover:bg-orange-600 text-white shadow-lg border-2 border-white items-center justify-center text-sm transition-all disabled:opacity-30 disabled:pointer-events-none">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <!-- Overflow Hidden Track Container -->
+                        <div id="sliderViewport" class="rounded-2xl sm:rounded-3xl shadow-xl border border-bandung-sage/25 bg-white">
+                            <div id="parksTrack">
+                                <!-- 25 Full-Width Slides injected dynamically -->
+                            </div>
+                        </div>
                     </div>
-                    <div class="text-xs text-bandung-charcoal/65 font-medium shrink-0">
-                        <i class="fa-regular fa-hand-pointer text-bandung-orange mr-1"></i>
-                        Seret kartu, tekan panah keyboard, atau klik titik untuk berpindah
+
+                    <!-- Bottom Pagination Dots Bar -->
+                    <div class="mt-2 flex items-center justify-between gap-3 bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-bandung-sage/25 shadow-sm shrink-0">
+                        <div id="sliderDotsContainer" class="flex flex-wrap items-center justify-center gap-1">
+                            <!-- Pagination dots injected dynamically -->
+                        </div>
+                        <div class="hidden md:block text-[11px] text-bandung-charcoal/65 font-medium shrink-0">
+                            <i class="fa-regular fa-hand-pointer text-bandung-orange mr-1"></i>
+                            Seret kartu, panah keyboard, atau klik titik
+                        </div>
                     </div>
+
                 </div>
 
-            </div>
-
-            <!-- Empty State if Search Finds Nothing -->
-            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-bandung-sage/25 shadow-sm">
-                <div class="w-16 h-16 rounded-full bg-bandung-ivory text-bandung-forest flex items-center justify-center mx-auto mb-4 text-2xl">
-                    <i class="fa-solid fa-tree-city"></i>
+                <!-- Empty State if Search Finds Nothing -->
+                <div id="emptyState" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 bg-white rounded-3xl border border-bandung-sage/25 shadow-sm">
+                    <div class="w-14 h-14 rounded-full bg-bandung-ivory text-bandung-forest flex items-center justify-center mx-auto mb-3 text-xl">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-bandung-forest mb-1.5">Taman Tidak Ditemukan</h3>
+                    <p class="text-xs sm:text-sm text-bandung-charcoal/75 max-w-md mx-auto mb-4">Kata kunci pencarian Anda tidak cocok dengan data 25 taman kota. Silakan coba kata kunci lain atau atur ulang filter.</p>
+                    <button onclick="resetAllFilters()" class="px-5 py-2 rounded-xl bg-bandung-forest text-white text-xs sm:text-sm font-semibold hover:bg-bandung-deep transition-colors">
+                        Tampilkan Semua 25 Taman
+                    </button>
                 </div>
-                <h3 class="font-serif text-2xl font-bold text-bandung-forest mb-2">Taman Tidak Ditemukan</h3>
-                <p class="text-sm text-bandung-charcoal/75 max-w-md mx-auto mb-5">Kata kunci pencarian Anda tidak cocok dengan data 25 taman kota. Silakan coba kata kunci lain atau atur ulang filter.</p>
-                <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-xl bg-bandung-forest text-white text-sm font-semibold hover:bg-bandung-deep transition-colors">
-                    Tampilkan Semua 25 Taman
-                </button>
+
             </div>
         </div>
     </section>
@@ -535,7 +631,7 @@
                     <ul class="space-y-2.5 text-sm text-white/80">
                         <li><a href="#hero" class="hover:text-bandung-orange transition-colors">Beranda Utama (Parallax)</a></li>
                         <li><a href="#profil-dpkp" class="hover:text-bandung-orange transition-colors">Profil DPKP & Bidang Taman Kota</a></li>
-                        <li><a href="#kajian-toponimi" class="hover:text-bandung-orange transition-colors">Direktori 25 Taman Toponimi</a></li>
+                        <li><a href="#catalogWorkspace" class="hover:text-bandung-orange transition-colors">Direktori 25 Taman Toponimi</a></li>
                         <li><button onclick="openFirst360()" class="hover:text-bandung-orange transition-colors text-left">Pengalaman Video & Panorama 360°</button></li>
                     </ul>
                 </div>
@@ -1167,10 +1263,10 @@
 
             const header = document.getElementById('mainHeader');
             if (scrollY > 60) {
-                header.classList.add('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+                header.classList.add('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-2.5');
                 header.classList.remove('py-4');
             } else {
-                header.classList.remove('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+                header.classList.remove('bg-bandung-deep/95', 'backdrop-blur-lg', 'shadow-lg', 'py-2.5');
                 header.classList.add('py-4');
             }
         }, { passive: true });
@@ -1222,8 +1318,6 @@
             const trimmedSearch = currentSearch.trim();
             const q = trimmedSearch.toLowerCase();
 
-            // Search across all filter-covered fields (newName, oldName, location, era, fullStory)
-            // with direct park name matches prioritized at the start
             filteredParks = parksData
                 .filter(park => {
                     const matchesCategory = currentFilter === 'all' || park.category === currentFilter;
@@ -1244,7 +1338,6 @@
                     return a.id - b.id;
                 });
 
-            // Reset to Taman 1 on every search/filter update
             currentSlide = 0;
 
             resultCountText.innerHTML = `Menampilkan <strong>${filteredParks.length}</strong> dari <strong>25</strong> taman kota Bandung`;
@@ -1258,7 +1351,6 @@
             sliderWrapper.classList.remove('hidden');
             emptyState.classList.add('hidden');
 
-            // Highlight only when #searchInput is non-empty
             const activeQuery = trimmedSearch;
 
             track.innerHTML = filteredParks.map((park) => {
@@ -1273,8 +1365,8 @@
 
                 return `
                 <article class="park-slide">
-                    <!-- Left Photo Column -->
-                    <div class="relative min-h-[260px] sm:min-h-[340px] lg:min-h-[430px] overflow-hidden bg-bandung-deep">
+                    <!-- Media Column (Left in Landscape, Top in Portrait) -->
+                    <div class="park-slide-media bg-bandung-deep">
                         <img src="${park.photos[0]}"
                              alt="${escapeHtml(park.newName)}"
                              draggable="false"
@@ -1284,72 +1376,75 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
 
                         <!-- Number Badge -->
-                        <div class="absolute top-4 left-4 w-11 h-11 rounded-2xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-base flex items-center justify-center border border-white/20 shadow-lg">
+                        <div class="absolute top-3 left-3 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-sm sm:text-base flex items-center justify-center border border-white/20 shadow-lg">
                             ${numStr}
                         </div>
 
                         <!-- 360 Interactive Floating Button -->
                         <button onclick="openParkModal(${park.id - 1}, '360')"
-                                class="pulse-ring absolute bottom-4 right-4 px-4 py-2.5 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-xs font-bold shadow-xl flex items-center gap-2 transition-transform hover:scale-105">
-                            <i class="fa-solid fa-vr-cardboard text-sm"></i>
+                                class="pulse-ring absolute bottom-3 right-3 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-[11px] sm:text-xs font-bold shadow-xl flex items-center gap-1.5 transition-transform hover:scale-105">
+                            <i class="fa-solid fa-vr-cardboard"></i>
                             <span>Video 360°</span>
                         </button>
 
                         <!-- Location Tag Bottom Left -->
-                        <div class="absolute bottom-4 left-4 right-32 text-white">
-                            <p class="text-[11px] text-white/90 flex items-center gap-1.5 truncate">
+                        <div class="absolute bottom-3 left-3 right-28 text-white">
+                            <p class="text-[11px] text-white/95 flex items-center gap-1.5 truncate">
                                 <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
                                 <span class="truncate">${highlightedLocation}</span>
                             </p>
                         </div>
                     </div>
 
-                    <!-- Right Content Column -->
-                    <div class="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                        <div>
+                    <!-- Content Column (Right in Landscape, Bottom in Portrait) -->
+                    <div class="park-slide-body p-4 sm:p-6 lg:p-8">
+                        <!-- Fixed Header Block -->
+                        <div class="shrink-0">
                             <!-- Meta Badges -->
-                            <div class="flex flex-wrap items-center gap-2 mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
                                     ${escapeHtml(park.categoryLabel)}
                                 </span>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-bandung-ivory text-bandung-charcoal/80 border border-bandung-sage/20">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-bandung-ivory text-bandung-charcoal/80 border border-bandung-sage/20">
                                     <i class="fa-regular fa-clock mr-1 text-bandung-forest"></i>${highlightedEra}
                                 </span>
                             </div>
 
                             <!-- Name Transformation Display -->
-                            <div class="mb-4">
-                                <div class="text-xs sm:text-sm text-bandung-charcoal/60 font-medium flex items-center gap-2 mb-1">
+                            <div class="mb-2.5">
+                                <div class="text-[11px] sm:text-xs text-bandung-charcoal/60 font-medium flex items-center gap-1.5 mb-0.5">
                                     <span>Nama Sebelumnya:</span>
-                                    <span class="line-through decoration-bandung-orange/70 font-semibold text-bandung-charcoal/80">${highlightedOldName}</span>
+                                    <span class="line-through decoration-bandung-orange/70 font-semibold text-bandung-charcoal/80 truncate">${highlightedOldName}</span>
                                 </div>
-                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-bandung-forest">
+                                <h3 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-bandung-forest leading-tight">
                                     ${highlightedNewName}
                                 </h3>
                             </div>
+                        </div>
 
-                            <!-- Historical Narrative -->
-                            <p class="text-sm sm:text-[15px] text-bandung-charcoal/85 leading-relaxed mb-6">
+                        <!-- Scrollable Historical Narrative so Buttons Always Stay Visible -->
+                        <div class="story-scroll flex-1 min-h-0 overflow-y-auto pr-2 my-1">
+                            <p class="text-xs sm:text-sm lg:text-[15px] text-bandung-charcoal/85 leading-relaxed">
                                 ${highlightedStory}
                             </p>
                         </div>
 
-                        <!-- Bottom Action Bar -->
-                        <div class="pt-5 border-t border-bandung-sage/20 flex flex-wrap items-center justify-between gap-3">
+                        <!-- Fixed Bottom Action Bar -->
+                        <div class="pt-3 mt-2 border-t border-bandung-sage/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
                             <div class="flex items-center gap-2">
                                 <button onclick="openParkModal(${park.id - 1}, '360')"
-                                        class="px-5 py-2.5 rounded-xl bg-bandung-forest hover:bg-bandung-deep text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+                                        class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl bg-bandung-forest hover:bg-bandung-deep text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
                                     <i class="fa-solid fa-street-view text-bandung-orange"></i>
                                     <span>Tur Virtual 360° & Galeri</span>
                                 </button>
                                 <button onclick="openParkModal(${park.id - 1}, 'gallery')"
-                                        class="px-4 py-2.5 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+                                        class="px-3 py-2 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-xs font-semibold transition-all flex items-center gap-1.5">
                                     <i class="fa-regular fa-images"></i>
                                     <span>Foto (${park.photos.length})</span>
                                 </button>
                             </div>
 
-                            <span class="text-xs font-semibold text-bandung-charcoal/55">
+                            <span class="text-[11px] font-semibold text-bandung-charcoal/55">
                                 Kajian Toponimi #${numStr}/25
                             </span>
                         </div>
@@ -1358,12 +1453,11 @@
                 `;
             }).join('');
 
-            // Build Pagination Dots matching filteredParks length
             dotsContainer.innerHTML = filteredParks.map((park, idx) => `
                 <button onclick="goToSlide(${idx})"
                         aria-label="Ke Taman ${idx + 1}: ${escapeHtml(park.newName)}"
                         title="Taman ${idx + 1} - ${escapeHtml(park.newName)}"
-                        class="slider-dot h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-bandung-forest' : 'w-2.5 bg-bandung-sage/45 hover:bg-bandung-orange'}">
+                        class="slider-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-6 bg-bandung-forest' : 'w-2 bg-bandung-sage/45 hover:bg-bandung-orange'}">
                 </button>
             `).join('');
 
@@ -1415,29 +1509,31 @@
 
                 if (!atStart) {
                     prevPreviewHint.classList.remove('hidden');
-                    prevPreviewHint.classList.add('sm:inline-flex');
+                    prevPreviewHint.classList.add('lg:inline-flex');
                     prevParkNameText.textContent = filteredParks[currentSlide - 1].newName;
                 } else {
                     prevPreviewHint.classList.add('hidden');
-                    prevPreviewHint.classList.remove('sm:inline-flex');
+                    prevPreviewHint.classList.remove('lg:inline-flex');
                 }
 
                 if (!atEnd) {
                     nextPreviewHint.classList.remove('hidden');
+                    nextPreviewHint.classList.add('sm:inline-flex');
                     nextParkNameText.textContent = filteredParks[currentSlide + 1].newName;
                 } else {
                     nextPreviewHint.classList.remove('hidden');
+                    nextPreviewHint.classList.add('sm:inline-flex');
                     nextParkNameText.textContent = `Akhir Daftar (Kembali ke ${filteredParks[0].newName})`;
                 }
             }
 
             document.querySelectorAll('.slider-dot').forEach((dot, idx) => {
                 if (idx === currentSlide) {
-                    dot.classList.remove('w-2.5', 'bg-bandung-sage/45');
-                    dot.classList.add('w-7', 'bg-bandung-forest');
+                    dot.classList.remove('w-2', 'bg-bandung-sage/45');
+                    dot.classList.add('w-6', 'bg-bandung-forest');
                 } else {
-                    dot.classList.remove('w-7', 'bg-bandung-forest');
-                    dot.classList.add('w-2.5', 'bg-bandung-sage/45');
+                    dot.classList.remove('w-6', 'bg-bandung-forest');
+                    dot.classList.add('w-2', 'bg-bandung-sage/45');
                 }
             });
         }
@@ -1450,7 +1546,7 @@
             let startX = 0;
 
             viewport.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('button, a')) return;
+                if (e.target.closest('button, a, .story-scroll')) return;
                 isDown = true;
                 startX = e.clientX;
                 track.classList.add('is-dragging');
@@ -1479,6 +1575,56 @@
             });
         })();
 
+        // Filter Chips Horizontal Drag & Wheel Scroll (Scrollbar Hidden)
+        (function setupFilterChipsSlider() {
+            const container = document.getElementById('filterButtons');
+            if (!container) return;
+
+            let isDragging = false;
+            let hasDragged = false;
+            let startX = 0;
+            let scrollLeftStart = 0;
+
+            container.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'touch') return; // Native smooth touch swipe
+                isDragging = true;
+                hasDragged = false;
+                startX = e.clientX;
+                scrollLeftStart = container.scrollLeft;
+                container.classList.add('cursor-grabbing');
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 4) hasDragged = true;
+                container.scrollLeft = scrollLeftStart - dx;
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                container.classList.remove('cursor-grabbing');
+            });
+
+            // Prevent accidental chip click if user was dragging horizontally
+            container.addEventListener('click', (e) => {
+                if (hasDragged) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    hasDragged = false;
+                }
+            }, true);
+
+            // Convert vertical mouse wheel over chips into horizontal scroll
+            container.addEventListener('wheel', (e) => {
+                if (container.scrollWidth > container.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    container.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+        })();
+
         // Filter & Search Event Listeners
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1488,6 +1634,9 @@
                 });
                 btn.classList.remove('bg-bandung-ivory', 'text-bandung-charcoal');
                 btn.classList.add('bg-bandung-forest', 'text-white', 'shadow-sm');
+
+                // Smoothly scroll selected chip into view with comfortable right margin
+                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
 
                 currentFilter = btn.dataset.filter;
                 renderParks();
