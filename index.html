@@ -241,7 +241,7 @@
 
             .park-slide {
                 grid-template-columns: 1fr;
-                grid-template-rows: clamp(150px, 26dvh, 240px) minmax(0, 1fr);
+                grid-template-rows: clamp(160px, 27dvh, 245px) minmax(0, 1fr);
             }
 
             .park-slide-media {
@@ -967,7 +967,7 @@
 
         // ==================== KEYWORD HIGHLIGHT HELPER ====================
         function escapeRegExp(str) {
-            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return str.replace(/[.*+?^${}()|[\]\]/g, '\$&');
         }
 
         function escapeHtml(str) {
@@ -1126,11 +1126,11 @@
 
             document.querySelectorAll(`.card-photo-dot-${parkId}`).forEach((dot, dIdx) => {
                 if (dIdx === idx) {
-                    dot.classList.remove('w-1.5', 'bg-white/55');
+                    dot.classList.remove('w-1.5', 'bg-white/60');
                     dot.classList.add('w-4', 'bg-bandung-orange');
                 } else {
                     dot.classList.remove('w-4', 'bg-bandung-orange');
-                    dot.classList.add('w-1.5', 'bg-white/55');
+                    dot.classList.add('w-1.5', 'bg-white/60');
                 }
             });
         }
@@ -1351,7 +1351,6 @@
                     : [`https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}`];
                 const photoCount = photos.length;
                 const activePhotoIdx = getParkPhotoIndex(park.id, photoCount);
-                const coordsDisplay = formatCoords(park);
 
                 const photoSlidesHtml = photos.map((photoUrl, pIdx) => `
                     <div class="card-photo-item relative h-full w-full">
@@ -1363,7 +1362,7 @@
                     </div>
                 `).join('');
 
-                const photoControlsHtml = photoCount > 1 ? `
+                const photoArrowsHtml = photoCount > 1 ? `
                     <button type="button" id="photoPrev-${park.id}"
                             onclick="moveCardPhoto(event, ${park.id}, ${photoCount}, -1)"
                             aria-label="Foto Sebelumnya"
@@ -1376,12 +1375,15 @@
                             class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/55 hover:bg-bandung-orange text-white flex items-center justify-center text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
-                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                ` : '';
+
+                const photoTopIndicatorsHtml = photoCount > 1 ? `
+                    <div class="absolute top-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">
                         ${photos.map((_, dIdx) => `
                             <button type="button"
                                     onclick="goToCardPhoto(event, ${park.id}, ${photoCount}, ${dIdx})"
                                     aria-label="Foto ${dIdx + 1}"
-                                    class="card-photo-dot-${park.id} h-1.5 rounded-full transition-all ${dIdx === activePhotoIdx ? 'w-4 bg-bandung-orange' : 'w-1.5 bg-white/55 hover:bg-white'}">
+                                    class="card-photo-dot-${park.id} h-1.5 rounded-full transition-all ${dIdx === activePhotoIdx ? 'w-4 bg-bandung-orange' : 'w-1.5 bg-white/60 hover:bg-white'}">
                             </button>
                         `).join('')}
                     </div>
@@ -1395,21 +1397,42 @@
                             ${photoSlidesHtml}
                         </div>
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20 pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
 
-                        <!-- Number Badge -->
+                        <!-- Number Badge (Top Left) -->
                         <div class="absolute top-2.5 left-2.5 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-xs sm:text-base flex items-center justify-center border border-white/20 shadow-lg">
                             ${numStr}
                         </div>
 
-                        ${photoControlsHtml}
+                        <!-- Photo Slider Indicators at Top -->
+                        ${photoTopIndicatorsHtml}
 
-                        <!-- 360 Interactive Floating Button -->
-                        <button type="button" onclick="openParkModal(${safeIndex}, '360')"
-                                class="pulse-ring absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold shadow-xl flex items-center gap-1 transition-transform hover:scale-105">
-                            <i class="fa-solid fa-vr-cardboard"></i>
-                            <span>360°</span>
+                        <!-- Prev / Next Photo Arrows -->
+                        ${photoArrowsHtml}
+
+                        <!-- Bottom Left: Location Button Widget (Lat/Long Hidden) -->
+                        <button type="button" onclick="openMapModal(${safeIndex})"
+                                title="Klik untuk melihat preview peta lokasi taman"
+                                class="absolute bottom-2.5 left-2.5 z-10 max-w-[62%] px-2.5 py-1.5 rounded-xl bg-black/65 hover:bg-bandung-forest backdrop-blur-md text-white border border-white/20 text-[10px] sm:text-xs font-medium shadow-lg flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
+                            <span class="truncate">${highlightedLocation}</span>
                         </button>
+
+                        <!-- Bottom Right: Gallery Icon-Only Button + 360° Button (Pulse Ring Only on 360°) -->
+                        <div class="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+                            <button type="button" onclick="openParkModal(${safeIndex}, 'gallery')"
+                                    aria-label="Galeri Foto ${escapeHtml(park.newName)}"
+                                    title="Galeri Foto"
+                                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-bandung-forest text-bandung-forest hover:text-white shadow-lg border border-white/40 flex items-center justify-center text-xs transition-colors cursor-pointer">
+                                <i class="fa-regular fa-images"></i>
+                            </button>
+
+                            <button type="button" onclick="openParkModal(${safeIndex}, '360')"
+                                    class="pulse-ring px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold shadow-xl flex items-center gap-1 transition-transform hover:scale-105 cursor-pointer">
+                                <i class="fa-solid fa-vr-cardboard"></i>
+                                <span>360°</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Content Column -->
@@ -1436,44 +1459,18 @@
                                     ${highlightedNewName}
                                 </h3>
                             </div>
-
-                            <!-- Widget Location & Lat-Long Below Title -->
-                            <div class="mb-2 flex flex-wrap items-center gap-1.5">
-                                <button type="button" onclick="openMapModal(${safeIndex})"
-                                        title="Klik untuk melihat preview peta lokasi taman"
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-bandung-ivory hover:bg-bandung-forest text-bandung-charcoal hover:text-white border border-bandung-sage/30 text-[11px] sm:text-xs font-medium transition-colors max-w-full cursor-pointer group">
-                                    <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
-                                    <span class="truncate">${highlightedLocation}</span>
-                                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-white/90 text-bandung-forest group-hover:bg-bandung-orange group-hover:text-white shrink-0">
-                                        ${escapeHtml(coordsDisplay)}
-                                    </span>
-                                </button>
-                            </div>
                         </div>
 
-                        <!-- Scrollable Historical Narrative so Buttons Always Stay Visible -->
+                        <!-- Scrollable Historical Narrative -->
                         <div class="story-scroll flex-1 min-h-0 overflow-y-auto pr-1.5 my-1">
                             <p class="text-xs sm:text-sm lg:text-[15px] text-bandung-charcoal/85 leading-relaxed">
                                 ${highlightedStory}
                             </p>
                         </div>
 
-                        <!-- Fixed Bottom Action Bar -->
-                        <div class="pt-2 mt-1.5 border-t border-bandung-sage/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                            <div class="flex items-center gap-1.5 sm:gap-2">
-                                <button type="button" onclick="openParkModal(${safeIndex}, '360')"
-                                        class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-bandung-forest hover:bg-bandung-deep text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
-                                    <i class="fa-solid fa-street-view text-bandung-orange"></i>
-                                    <span>Tur 360° & Galeri</span>
-                                </button>
-                                <button type="button" onclick="openParkModal(${safeIndex}, 'gallery')"
-                                        class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1">
-                                    <i class="fa-regular fa-images"></i>
-                                    <span>Foto (${photoCount})</span>
-                                </button>
-                            </div>
-
-                            <span class="hidden sm:inline text-[11px] font-semibold text-bandung-charcoal/55">
+                        <!-- Fixed Bottom Action Bar (Right Label Retained) -->
+                        <div class="pt-2 mt-1.5 border-t border-bandung-sage/20 flex items-center justify-end shrink-0">
+                            <span class="text-[11px] font-semibold text-bandung-charcoal/55">
                                 Kajian #${numStr}/${parksData.length}
                             </span>
                         </div>
