@@ -1422,16 +1422,18 @@
 
                         ${photoControlsHtml}
 
-                        <!-- Bottom Overlay: Dots (center), Location (left), Gallery + 360 (right) -->
+                        <!-- Location Widget (Top Right) -->
+                        <button type="button" onclick="openMapModal(${safeIndex})"
+                                title="Klik untuk melihat preview peta lokasi taman"
+                                class="absolute top-2.5 right-2.5 z-10 max-w-[calc(100%-4rem)] sm:max-w-[calc(100%-5rem)] inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/55 hover:bg-bandung-forest backdrop-blur-md text-white border border-white/20 text-[10px] sm:text-xs font-medium text-left transition-colors cursor-pointer">
+                            <i class="fa-solid fa-location-dot text-bandung-orange shrink-0 mt-0.5"></i>
+                            <span class="loc-wrap leading-tight">${highlightedLocation}</span>
+                        </button>
+
+                        <!-- Bottom Overlay: Dots (center), Gallery + 360 (right) -->
                         <div class="absolute inset-x-2 sm:inset-x-2.5 bottom-2 sm:bottom-2.5 z-10 flex flex-col gap-2 pointer-events-none">
                             ${photoDotsHtml}
-                            <div class="flex items-end justify-between gap-2">
-                                <button type="button" onclick="openMapModal(${safeIndex})"
-                                        title="Klik untuk melihat preview peta lokasi taman"
-                                        class="pointer-events-auto min-w-0 flex-1 max-w-[68%] inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/55 hover:bg-bandung-forest backdrop-blur-md text-white border border-white/20 text-[10px] sm:text-xs font-medium text-left transition-colors cursor-pointer">
-                                    <i class="fa-solid fa-location-dot text-bandung-orange shrink-0 mt-0.5"></i>
-                                    <span class="loc-wrap leading-tight">${highlightedLocation}</span>
-                                </button>
+                            <div class="flex items-end justify-end gap-2">
                                 <div class="pointer-events-auto shrink-0 flex items-center gap-2">
                                     <button type="button" onclick="openParkModal(${safeIndex}, 'gallery')"
                                             title="Galeri Foto (${photoCount})" aria-label="Buka galeri foto"
