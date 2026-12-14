@@ -1,0 +1,659 @@
+[
+  {
+    "id": 1,
+    "oldName": "Taman Anak Tongkeng",
+    "newName": "Taman Tongkeng",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. Tongkeng & Jl. Patrakomala",
+    "lat": -6.9116,
+    "lng": 107.6236,
+    "era": "Peta 1905 – Sidang Dewan 1950",
+    "fullStory": "Pada peta kolonial tahun 1905 hingga pascakemerdekaan 1958, area di sudut persimpangan Jalan Tongkeng dan Patrakomala ini masih berupa lahan terbuka hijau tanpa nama. Secara toponimi, Jalan Tongkeng dulunya bernama Van Oldenbarneveldweg sebelum diubah melalui keputusan Sidang Perwakilan Rakyat Kota Bandung tahun 1950. Nama Tongkeng berasal dari sebutan lokal bagi tanaman bunga merambat beraroma harum (Telosma cordata) yang biasa dimanfaatkan sebagai tanaman hias, pakan lebah, dan bahan masakan. Kajian ini merekomendasikan penghapusan kata 'Anak' menjadi Taman Tongkeng agar selaras dengan identitas jalan dan kekayaan flora lokal Jawa Barat.",
+    "hotspotNote": "Sudut persimpangan Jalan Tongkeng & Patrakomala dengan vegetasi peneduh dan tanaman hias lokal.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#1a4d33",
+      "skyMid": "#5b8c6b",
+      "ground": "#233628",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/Tongkeng-1-_LARGE.webp",
+      "media/Tongkeng-2-_LARGE.webp",
+      "media/Tongkeng-3-_LARGE.webp",
+      "media/Tongkeng_LARGE.webp"
+    ]
+  },
+  {
+    "id": 2,
+    "oldName": "Taman Balai Kota",
+    "newName": "Taman Merdeka",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Jl. Wastukencana / Jl. Merdeka (Kompleks Balai Kota)",
+    "lat": -6.9125,
+    "lng": 107.6097,
+    "era": "Pieterspark 1890 – Sidang Dewan 1950",
+    "fullStory": "Taman ini awalnya bernama Pieterspark, dibangun sekitar tahun 1890 atas gagasan Asisten Residen Bandung P. F. Sijthoff dan dirancang oleh Reinhard Teuscher di lahan bekas pasar untuk menghormati kontribusi Sijthoff. Pada tahun 1950, Sidang Perwakilan Rakyat Kota Bandung mengubah namanya menjadi Taman Merdeka. Secara toponimi, nama Merdeka merujuk pada Kampung Merdika, permukiman bersejarah yang berkembang pesat di dekat sekolah guru bumiputra (Kweekschool) sejak abad ke-19. Oleh karena itu, kajian ini merekomendasikan pengembalian nama Taman Balai Kota menjadi Taman Merdeka guna melestarikan jejak sejarah dan toponim asli kawasan tersebut.",
+    "hotspotNote": "Lanskap bersejarah eks Pieterspark 1890 dengan pepohonan raksasa dan aliran sungai kecil di jantung kota.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0f3d28",
+      "skyMid": "#6fa382",
+      "ground": "#1f3324",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 3,
+    "oldName": "Taman Dewi Sartika",
+    "newName": "Taman Wastukancana",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Koridor Jl. Wastukencana (Selatan Balai Kota)",
+    "lat": -6.9134,
+    "lng": 107.6095,
+    "era": "Bagian Selatan Pieterspark 1890 – 1950",
+    "fullStory": "Pada masa penjajahan Belanda, taman yang berbatasan langsung dengan Jalan Wastukencana ini merupakan bagian selatan dari kompleks Pieterspark yang didirikan pada tahun 1890. Penamaan Taman Dewi Sartika baru disematkan pada 4 Desember 1996 bersamaan dengan peresmian monumen patung pahlawan nasional tersebut oleh Wali Kota Wahyu Hamijaya. Dari sisi toponimi, Jalan Wastukencana dulunya bernama Engelbert van Bevervoordeweg sebelum diganti pada 1950 merujuk pada Niskala Wastu Kancana, Raja Sunda abad ke-14. Kajian merekomendasikan pengembalian nama menjadi Taman Wastukancana agar selaras dengan toponimi jalan dan warisan sejarah lokal.",
+    "hotspotNote": "Koridor hijau selatan bekas Pieterspark yang berbatasan langsung dengan Jalan Wastukencana.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#144730",
+      "skyMid": "#7ea88b",
+      "ground": "#263b2b",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 4,
+    "oldName": "Taman Film",
+    "newName": "Taman Balubur",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Kawasan Tamansari / Bawah Layang Pasupati",
+    "lat": -6.8984,
+    "lng": 107.6077,
+    "era": "Catatan Sejarah Kweekschool 1866",
+    "fullStory": "Taman Film merupakan taman tematik modern di bawah Jembatan Layang Pasupati yang diresmikan oleh Wali Kota Bandung pada 14 September 2014 di tengah kawasan komersial Baltos dan Tamansari. Meskipun berfungsi aktif sebagai ruang publik kreatif, penamaan tematiknya dinilai mengaburkan identitas sejarah setempat. Dari perspektif toponimi, kawasan ini berada di wilayah Kampung Balubur, sebuah permukiman tua yang telah tercatat dalam catatan sejarah Kweekschool sejak tahun 1866 sebagai batas timur kota di tengah hamparan sawah. Kajian merekomendasikan perubahan nama menjadi Taman Balubur guna menghidupkan kembali memori historis kawasan tersebut.",
+    "hotspotNote": "Ruang terbuka kreatif di kawasan bersejarah Kampung Balubur, Tamansari.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#1e3a2f",
+      "skyMid": "#5c7d6d",
+      "ground": "#2a302c",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/Taman-Film-Balubur-1_LARGE.webp",
+      "media/Taman-Film-balubur-2_LARGE.webp",
+      "media/Taman-Film-Balubur-3_LARGE.webp"
+    ]
+  },
+  {
+    "id": 5,
+    "oldName": "Taman Fitness",
+    "newName": "Taman Tengku Angkasa",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Jl. Tengku Angkasa, Kawasan Dago",
+    "lat": -6.8919,
+    "lng": 107.6157,
+    "era": "Peta 1905–1958 & Keputusan Dewan 1950",
+    "fullStory": "Dalam peta kolonial tahun 1905, 1910, 1937 hingga peta pascakemerdekaan 1958, lahan di kawasan Dago ini tercatat sebagai ruang terbuka hijau yang belum memiliki nama resmi. Secara toponimi, ruas jalan di sisi taman tersebut dulunya bernama Heytinglaan pada masa Hindia Belanda, lalu diubah menjadi Jalan Tengku Angkasa melalui keputusan sidang dewan kota pada tahun 1950. Nama tersebut diambil dari sosok pejuang perlawanan rakyat Aceh terhadap kolonial Belanda asal Bakongan tahun 1925–1927. Kajian merekomendasikan penggantian nama Taman Fitness menjadi Taman Tengku Angkasa untuk memperkuat nilai kesejarahan.",
+    "hotspotNote": "Area olahraga luar ruang di bawah naungan pohon-pohon tua kawasan Dago.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#134e32",
+      "skyMid": "#72a685",
+      "ground": "#213827",
+      "accent": "#10b981"
+    },
+    "photos": [
+      "media/Tengku-Angkasa.webp",
+      "media/Tengku-Angkasa-Fitnes-1_LARGE.webp",
+      "media/Tengku-Angkasa-Fitness-3_LARGE.webp"
+    ]
+  },
+  {
+    "id": 6,
+    "oldName": "Taman Foto",
+    "newName": "Taman Campaka / Taman Kamuning",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. Anggrek, Gandapura & Kemuning",
+    "lat": -6.9129,
+    "lng": 107.6248,
+    "era": "Tjampakaplein / Taman Tjampaka 1950",
+    "fullStory": "Taman berbentuk segitiga di persimpangan Jalan Anggrek dan Gandapura ini diresmikan sebagai Taman Foto pada 21 September 2013. Pada era kolonial, taman ini telah berdiri dengan beberapa kali pergantian nama, mulai dari Nassauplein, Bernhardplein (1937), Heliantusplein (1940), hingga Tjampakaplein, yang kemudian diindonesiakan menjadi Taman Tjampaka pada tahun 1950. Nama Campaka merujuk pada pohon cempaka wangi khas Jawa Barat. Kajian ini merekomendasikan pengembalian nama asli menjadi Taman Campaka, atau alternatifnya Taman Kamuning sesuai lokasi Jalan Kemuning, demi menjaga kontinuitas sejarah dan identitas ekologis kawasan.",
+    "hotspotNote": "Taman segitiga historis di distrik flora Jalan Anggrek dan Kemuning.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#174b31",
+      "skyMid": "#8ab396",
+      "ground": "#293d2d",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 7,
+    "oldName": "Taman Gesit",
+    "newName": "Taman Dipati Ukur",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Koridor Jl. Dipati Ukur",
+    "lat": -6.8956,
+    "lng": 107.6166,
+    "era": "Peta 1905–1958 & Keputusan Dewan 1950",
+    "fullStory": "Diresmikan sebagai taman tematik pada 1 April 2015, lahan di Jalan Dipati Ukur ini sejak peta tahun 1905, 1910, hingga 1958 sudah berfungsi sebagai ruang terbuka hijau tanpa nama resmi. Secara toponimi, Jalan Dipati Ukur pada era kolonial tahun 1940 bernama Beatrix Boulevard sebelum diubah namanya pada tahun 1950. Nama Dipati Ukur diambil dari tokoh sejarah Priangan abad ke-17, Bupati Ukur sekaligus Wedana Priangan yang memimpin perlawanan terhadap Mataram pascaserangan Batavia 1628. Kajian mengusulkan perubahan menjadi Taman Dipati Ukur untuk menghormati warisan kepahlawanan lokal.",
+    "hotspotNote": "Ruang publik hijau aktif di koridor pendidikan dan sejarah Jalan Dipati Ukur.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0e442b",
+      "skyMid": "#629677",
+      "ground": "#1f3325",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 8,
+    "oldName": "Taman Inklusi",
+    "newName": "Taman Maluku (Penggabungan Kawasan)",
+    "category": "penggabungan",
+    "categoryLabel": "Penggabungan Kawasan",
+    "location": "Sudut Utara Kompleks Taman Maluku (Seberang GOR Saparua)",
+    "lat": -6.9089,
+    "lng": 107.6159,
+    "era": "Molukkenpark 1911 – Taman Maluku 1950",
+    "fullStory": "Taman Inklusi diresmikan pada Januari 2016 tepat di seberang pintu selatan GOR Saparua, berada di sudut utara blok ruang hijau yang sama dengan Taman Maluku. Secara historis, kawasan ini merupakan satu kesatuan dengan kompleks ruang terbuka yang dirancang pada masa kolonial Belanda sejak 1911 dengan nama Molukkenpark, yang kemudian berganti nama menjadi Taman Maluku pada tahun 1950. Karena posisinya yang menyatu dan jauh lebih muda dibandingkan taman induknya, kajian merekomendasikan penggabungan identitas penamaan Taman Inklusi kembali ke toponim aslinya, yakni Taman Maluku.",
+    "hotspotNote": "Zona ramah difabel yang menyatu secara historis dengan kompleks Molukkenpark 1911.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#12492f",
+      "skyMid": "#78a88a",
+      "ground": "#243829",
+      "accent": "#38bdf8"
+    },
+    "photos": [
+      "media/taman_inklusi_1.jpg",
+      "media/taman_inklusi_2.jpeg",
+      "media/taman_inklusi_3.webp"
+    ]
+  },
+  {
+    "id": 9,
+    "oldName": "Taman Pustaka Bunga Kandaga Puspa",
+    "newName": "Taman Cilaki",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Koridor Jl. Cilaki (Tengah)",
+    "lat": -6.9041,
+    "lng": 107.6226,
+    "era": "Hutan Kota Kolonial Tjilakiplein 1937",
+    "fullStory": "Taman yang berdekatan dengan Taman Lansia ini dulunya merupakan bagian tengah dari kawasan hutan kota kolonial bernama Tjilakiplein yang tercatat pada peta tahun 1937. Membentang dari Jalan Diponegoro hingga Jalan Ciliwung, Tjilakiplein awalnya dirancang dengan pepohonan alami yang menyerupai hutan kota sebelum direvitalisasi Pemerintah Kota Bandung menjadi tiga bagian tematik berbeda. Berdasarkan sejarah serta popularitas nama awalnya sejak masa kolonial, kajian mengusulkan agar Taman Pustaka Bunga Kandaga Puspa dikembalikan ke toponim asalnya menjadi Taman Cilaki untuk mempertahankan kesatuan identitas historis kawasan.",
+    "hotspotNote": "Koleksi flora dan hamparan hijau bagian tengah eks hutan kota Tjilakiplein 1937.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#184f34",
+      "skyMid": "#82b093",
+      "ground": "#223626",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/KandagaPuspa3-1-_LARGE.webp",
+      "media/Kandagapuspa3_LARGE.webp",
+      "media/KandagaPuspa5_LARGE.webp"
+    ]
+  },
+  {
+    "id": 10,
+    "oldName": "Taman Lansia",
+    "newName": "Taman Cisangkuy",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Jl. Cisangkuy (Sisi Timur Gedung Sate)",
+    "lat": -6.9022,
+    "lng": 107.621,
+    "era": "Tjilakiplein 1937 – Peta 1958 (Taman Cisangkuy)",
+    "fullStory": "Diresmikan sebagai ruang publik ramah lansia pada 31 Desember 2014 di sisi timur Gedung Sate, lahan hijau ini memiliki akar sejarah sejak era kolonial. Pada peta tahun 1937, area ini merupakan bagian utara dari kawasan hutan kota Tjilakiplein yang dirancang terintegrasi dengan kompleks Gedung Sate dan Museum Geologi. Selanjutnya, pada peta pascakemerdekaan tahun 1958, taman ini secara khusus tercatat dengan nama Taman Cisangkuy. Guna merawat memori kolektif serta kesinambungan tata ruang kota sejak era kolonial, kajian merekomendasikan pengembalian nama menjadi Taman Cisangkuy.",
+    "hotspotNote": "Jalur pedestrian teduh dan danau retensi di sisi timur kompleks bersejarah Gedung Sate.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0d4c2f",
+      "skyMid": "#70a183",
+      "ground": "#1c3022",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 11,
+    "oldName": "Taman Maluku",
+    "newName": "Taman Maluku (Dipertahankan)",
+    "category": "tetap",
+    "categoryLabel": "Nama Dipertahankan",
+    "location": "Jl. Ambon / Jl. Seram (Archipelwijk)",
+    "lat": -6.9094,
+    "lng": 107.6156,
+    "era": "Molukkenpark 1911 – Sidang Dewan 1950",
+    "fullStory": "Taman Maluku dirancang sejak tahun 1911 sebagai bagian dari kawasan permukiman bertema kepulauan Nusantara (Archipelwijk) di era Hindia Belanda dengan nama awal Molukkenpark. Sempat direncanakan sebagai lokasi monumen peringatan kemerdekaan Belanda pada 1913 sebelum diganti air mancur, taman ini kemudian berkembang menjadi fasilitas olahraga tenis pada tahun 1917. Melalui keputusan Sidang Perwakilan Rakyat Kota Bandung tahun 1950, nama Molukkenpark secara resmi diindonesiakan menjadi Taman Maluku. Kajian ini merekomendasikan untuk mempertahankan nama Taman Maluku karena nilai historisnya yang kuat dan mengakar di masyarakat.",
+    "hotspotNote": "Pepohonan berusia lebih dari satu abad di jantung kawasan bersejarah Archipelwijk.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0f4229",
+      "skyMid": "#65997a",
+      "ground": "#1e3223",
+      "accent": "#10b981"
+    },
+    "photos": [
+      "media/Maluku-1_LARGE.webp",
+      "media/Maluku-2_LARGE.webp",
+      "media/Maluku-3_LARGE.webp",
+      "media/Maluku-4_LARGE.webp"
+    ]
+  },
+  {
+    "id": 12,
+    "oldName": "Taman Musik Centrum",
+    "newName": "Taman Centrum",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Jl. Sumbawa / Jl. Belitung",
+    "lat": -6.9119,
+    "lng": 107.6164,
+    "era": "Kolam Renang Het Centrum 1928",
+    "fullStory": "Diresmikan sebagai Taman Musik Centrum pada 1 Maret 2014, ruang hijau di Jalan Sumbawa ini dulunya merupakan lahan terbuka tanpa nama pada peta tahun 1937 dan 1958. Secara historis, penamaan Centrum merujuk pada Kolam Renang Het Centrum yang terletak tepat di sebelah selatannya. Kolam renang rancangan Prof. Wolff Schoemaker yang dibuka pada 1 Maret 1928 tersebut menjadi pusat rekreasi modern dan olahraga renang pelajar H.B.S. di Bandung. Kajian merekomendasikan penyederhanaan nama menjadi Taman Centrum agar selaras dengan toponimi bersejarah kawasan tersebut.",
+    "hotspotNote": "Ruang terbuka hijau di sisi utara bangunan cagar budaya Het Centrum rancangan Wolff Schoemaker.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#164a30",
+      "skyMid": "#77a688",
+      "ground": "#25382a",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 13,
+    "oldName": "Taman Pasupati / Taman Jomblo",
+    "newName": "Taman Balubur (Penggabungan Kawasan)",
+    "category": "penggabungan",
+    "categoryLabel": "Penggabungan Kawasan",
+    "location": "Persimpangan Jl. Tamansari & Kebon Bibit",
+    "lat": -6.8981,
+    "lng": 107.6093,
+    "era": "Permukiman Tua Kampung Balubur 1866",
+    "fullStory": "Taman Pasupati atau populer disebut Taman Jomblo diresmikan pada 4 Januari 2014 tepat di bawah Jalan Layang Pasupati, persimpangan Jalan Tamansari dan Kebon Bibit. Letaknya berdampingan langsung dengan Taman Film di sisi baratnya. Dari sisi toponimi, sebutan tematik 'Jomblo' maupun nama infrastruktur 'Pasupati' dinilai kurang mencerminkan akar sejarah lokal. Kawasan ini sebenarnya merupakan bagian dari permukiman tua Kampung Balubur yang tercatat dalam sumber sejarah sejak tahun 1866. Oleh karena itu, kajian merekomendasikan penggabungan taman ini dengan Taman Film menjadi Taman Balubur.",
+    "hotspotNote": "Ruang interaksi publik di persimpangan Tamansari – Kebon Bibit yang menyatu dalam kawasan Balubur.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#1f3c30",
+      "skyMid": "#628273",
+      "ground": "#29302c",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 14,
+    "oldName": "Taman Pers Malabar",
+    "newName": "Taman Malabar",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Bundaran Jl. Malabar, Kawasan Karees",
+    "lat": -6.9256,
+    "lng": 107.6233,
+    "era": "Perencanaan Kawasan Karees 1917 (Malabarpark)",
+    "fullStory": "Dibuka secara resmi pada 1 April 2015, cikal bakal taman di bundaran Jalan Malabar ini berasal dari perencanaan kawasan permukiman Karees tahun 1917 dengan nama Malabarpark. Pada masa kolonial, nama-nama jalan di kawasan ini mengambil inspirasi dari gunung-gunung di Jawa Barat, seperti Gunung Malabar yang berperan penting sebagai sumber mata air Sungai Citarum serta lokasi stasiun pemancar radio pertama di Hindia Belanda pada 1917. Kajian merekomendasikan penghapusan kata 'Pers' dan mengembalikan nama menjadi Taman Malabar sebagai bentuk pengindonesiaan dari Malabarpark.",
+    "hotspotNote": "Bundaran hijau asri warisan tata kota kawasan Karees tahun 1917.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#11472e",
+      "skyMid": "#6b9e7e",
+      "ground": "#1f3325",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "media/Malabar-1-_LARGE.webp",
+      "media/Malabar-2-_LARGE.webp",
+      "media/Malabar-3-_LARGE.webp",
+      "media/Malabar-4-_LARGE.webp"
+    ]
+  },
+  {
+    "id": 15,
+    "oldName": "Taman Pet Park",
+    "newName": "Taman Cihapit",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. Ciliwung & Jl. Bengawan",
+    "lat": -6.9051,
+    "lng": 107.6269,
+    "era": "Tjilakiplein 1937 – Memori Kawasan Cihapit",
+    "fullStory": "Taman di persimpangan Jalan Ciliwung dan Bengawan ini tercatat pada peta tahun 1937 sebagai bagian selatan hutan kota Tjilakiplein dan pada peta 1958 bernama Taman Cilaki. Meskipun berada di koridor Jalan Cilaki, kawasan ini secara historis lebih lekat dengan memori kolektif wilayah Cihapit, khususnya peristiwa bersejarah Kamp Tjihapit pada masa pendudukan Jepang tahun 1942–1945 yang menampung ribuan interniran sipil. Untuk menghormati nilai sejarah serta identitas budaya kawasan setempat, kajian ini merekomendasikan penggantian nama Taman Pet Park menjadi Taman Cihapit.",
+    "hotspotNote": "Ruang terbuka hijau bagian selatan koridor Cilaki–Cihapit yang teduh dan ramah warga.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#154b31",
+      "skyMid": "#7aa88b",
+      "ground": "#233829",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 16,
+    "oldName": "Taman Radio",
+    "newName": "Taman Ranggamalela",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. Ir. H. Juanda (Dago) & Jl. Ranggamalela",
+    "lat": -6.9024,
+    "lng": 107.6113,
+    "era": "Bilderdijkstraat – Keputusan Dewan 1950",
+    "fullStory": "Terletak di persimpangan Jalan Ir. H. Juanda (Dago) dan Jalan Ranggamalela, lahan hijau ini belum memiliki nama resmi pada peta kolonial 1937 maupun pascakemerdekaan 1958. Secara toponimi, Jalan Ranggamalela dulunya bernama Bilderdijkstraat pada masa Belanda sebelum diganti pada tahun 1950. Nama Ranggamalela merujuk pada tokoh patih sakti dari Pulo Tamiang dalam khazanah sastra lisan Sunda klasik, cerita Bujang Pangalasan. Kajian ini merekomendasikan perubahan nama Taman Radio menjadi Taman Ranggamalela guna memperkuat identitas sejarah jalan sekaligus melestarikan warisan sastra Sunda.",
+    "hotspotNote": "Simpul ruang hijau strategis di persimpangan Dago dan Jalan Ranggamalela.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#13472e",
+      "skyMid": "#6c9e80",
+      "ground": "#213627",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 17,
+    "oldName": "Taman Superhero",
+    "newName": "Taman Anggrek",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Jl. Anggrek / Jl. Bengawan",
+    "lat": -6.9109,
+    "lng": 107.6306,
+    "era": "Orchidee-plein 1937 – Taman Anggrek 1950",
+    "fullStory": "Taman segitiga di Jalan Anggrek ini memiliki sejarah panjang sejak era kolonial. Berdasarkan peta tahun 1933–1938, lokasi ini awalnya bernama Wilhelmina-plein sebelum diubah menjadi Orchidee-plein (tercatat pada peta 1937 dan 1946) seiring penataan distrik bertema flora di kawasan tersebut. Setelah kemerdekaan, Sidang Perwakilan Rakyat Kota Bandung tahun 1950 mengindonesiakan namanya menjadi Taman Anggrek, yang tetap tercatat pada peta tahun 1958. Demi memulihkan keterkaitan sejarah dan identitas lokal, kajian merekomendasikan agar nama tematik Taman Superhero dikembalikan menjadi Taman Anggrek.",
+    "hotspotNote": "Taman segitiga di koridor distrik flora Orchidee-plein sejak dekade 1930-an.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#164d32",
+      "skyMid": "#7ea88d",
+      "ground": "#243829",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/Anggrek-1_LARGE.webp",
+      "media/Anggrek-2_LARGE.webp",
+      "media/Anggrek-3_LARGE.webp",
+      "media/Anggrek-4_LARGE.webp"
+    ]
+  },
+  {
+    "id": 18,
+    "oldName": "Taman Vanda",
+    "newName": "Taman Wastukancana (Penggabungan Kawasan)",
+    "category": "penggabungan",
+    "categoryLabel": "Penggabungan Kawasan",
+    "location": "Persimpangan Jl. Merdeka & Jl. Jawa",
+    "lat": -6.9141,
+    "lng": 107.6102,
+    "era": "Kawasan Kampung Merdika & Pieterspark",
+    "fullStory": "Taman Vanda menempati lahan segitiga strategis di persimpangan Jalan Merdeka dan Jalan Jawa, tepat di tenggara Taman Balai Kota dan utara Katedral Santo Petrus. Secara historis, taman ini merupakan bagian dari pengembangan ruang terbuka hijau di sekitar kawasan bersejarah Kampung Merdika dan kompleks Pieterspark era kolonial. Untuk menciptakan koherensi tata ruang dan kesinambungan penamaan di sepanjang koridor pusat pemerintahan kota, kajian merekomendasikan agar kawasan Taman Vanda digabungkan secara administratif dan toponimis dengan Taman Dewi Sartika menjadi satu kesatuan, yakni Taman Wastukancana.",
+    "hotspotNote": "Lahan segitiga strategis di depan Katedral Santo Petrus yang terintegrasi ke koridor Wastukancana.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#11452c",
+      "skyMid": "#6c9e7e",
+      "ground": "#203325",
+      "accent": "#38bdf8"
+    },
+    "photos": [
+      "media/Vanda-1_LARGE.webp",
+      "media/Vanda-2_LARGE.webp",
+      "media/Vanda-3_LARGE.webp"
+    ]
+  },
+  {
+    "id": 19,
+    "oldName": "Taman Cikapayang Dago",
+    "newName": "Taman Cikapayang",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. Ir. H. Juanda & Jl. Diponegoro",
+    "lat": -6.8986,
+    "lng": 107.6126,
+    "era": "Peta Kota 1937 & Toponim Sungai Setempat",
+    "fullStory": "Terletak di persimpangan strategis Jalan Ir. H. Juanda dan Diponegoro, ruang hijau ini telah dirancang sejak era kolonial dan tercatat pada peta kota tahun 1937. Meskipun pada peta tahun 1958 taman ini belum mencantumkan nama resmi, masyarakat Bandung secara turun-temurun mengenalnya sebagai Taman Cikapayang, merujuk pada nama kawasan dan aliran sungai setempat. Guna menjaga kesederhanaan penyebutan serta mempertahankan kontinuitas historis yang telah mengakar di tengah masyarakat, kajian mengusulkan penyederhanaan nama resmi menjadi Taman Cikapayang.",
+    "hotspotNote": "Gerbang utama kawasan Dago di persimpangan bersejarah Diponegoro dan aliran Cikapayang.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0e472c",
+      "skyMid": "#689b7c",
+      "ground": "#1f3324",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/Cikapayang-1_LARGE.webp",
+      "media/Cikapayang-2_LARGE.webp",
+      "media/Cikapayang-3_LARGE.webp",
+      "media/Cikapayang-4_LARGE.webp"
+    ]
+  },
+  {
+    "id": 20,
+    "oldName": "Taman Telkom",
+    "newName": "Taman Japati",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Sudut Jl. Japati & Jl. Surapati",
+    "lat": -6.8992,
+    "lng": 107.6188,
+    "era": "Kompleks Burung Sadang Serang 1940 (Djapati-laan)",
+    "fullStory": "Taman di sudut Jalan Japati dan Surapati ini berkaitan erat dengan sejarah pembangunan kawasan permukiman 'Kompleks Burung' di Sadang Serang. Menurut laporan koran Sipatahoenan tahun 1940 serta peta tahun 1945–1946, pembangunan perkampungan baru bagi penduduk pribumi di utara Juliana Boulevard memunculkan penamaan jalan menggunakan nama-nama burung, salah satunya Djapati-laan (kini Jalan Japati). Guna memperkuat keterikatan ruang publik dengan sejarah permukiman dan toponimi jalan setempat, kajian merekomendasikan perubahan nama Taman Telkom menjadi Taman Japati.",
+    "hotspotNote": "Ruang hijau sudut Jalan Japati & Surapati dengan jejak sejarah permukiman 1940.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#14492f",
+      "skyMid": "#77a688",
+      "ground": "#223627",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "media/Telkom-1_LARGE.webp",
+      "media/Telkom-2_LARGE.webp",
+      "media/Telkom-3_LARGE.webp",
+      "media/Telkom-4_LARGE.webp"
+    ]
+  },
+  {
+    "id": 21,
+    "oldName": "Taman Babakan Siliwangi",
+    "newName": "Taman Lebak Siliwangi",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Lembah Sungai Cikapundung, Jl. Siliwangi",
+    "lat": -6.885,
+    "lng": 107.6115,
+    "era": "Toponim Lebakgede (Peta 1937 & 1958)",
+    "fullStory": "Hutan kota seluas 3,8 hektar di lembah Sungai Cikapundung ini dikenal pada peta kolonial tahun 1937 dan 1958 dengan toponim Lebakgede (lembah luas) yang masih berupa persawahan berteras. Kawasan ini dikembangkan menjadi pusat kesenian pada dekade 1970-an hingga 1982. Nama Siliwangi berasal dari perubahan nama jalan kolonial Dr. de Grootweg menjadi Jalan Siliwangi pada tahun 1950. Agar selaras dengan wilayah administratif Kelurahan Lebak Siliwangi sekaligus merawat jejak sejarah kawasan, kajian merekomendasikan penyesuaian nama menjadi Taman Lebak Siliwangi.",
+    "hotspotNote": "Forest walk di tengah kanopi hutan kota alami seluas 3,8 hektar di lembah Cikapundung.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0a3b24",
+      "skyMid": "#4d8263",
+      "ground": "#182b1e",
+      "accent": "#10b981"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 22,
+    "oldName": "Taman Cikapundung Riverspot",
+    "newName": "Taman Cikapundung Hilir",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Tepi Sungai Cikapundung (Dekat Jl. Asia Afrika)",
+    "lat": -6.9201,
+    "lng": 107.6088,
+    "era": "Tjikapoendoeng-Oost & West (1937 – 1950)",
+    "fullStory": "Diresmikan pada 2 Juli 2015 di tepi Sungai Cikapundung dekat Jalan Asia Afrika, taman ini dibangun melalui program rehabilitasi sungai dengan anggaran APBN untuk memperbaiki citra kawasan. Secara historis, penamaan toponimi di sekitar sungai ini telah dibahas sejak masa kolonial pada tahun 1937 dengan nama Tjikapoendoeng-Oost dan Tjikapoendoeng-West, sebelum diubah menjadi Jalan Cikapundung Timur dan Barat pada tahun 1950. Kajian merekomendasikan penggantian istilah asing 'Riverspot' menjadi Taman Cikapundung Hilir sesuai letak geografis dan identitas sungainya.",
+    "hotspotNote": "Plaza tepi sungai bersejarah di jantung kawasan Asia Afrika Bandung.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#13472e",
+      "skyMid": "#659678",
+      "ground": "#223428",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 23,
+    "oldName": "Taman Sister City",
+    "newName": "Taman Seram",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Persimpangan Jl. LLRE Martadinata & Jl. Seram",
+    "lat": -6.9071,
+    "lng": 107.6131,
+    "era": "Gemeente Bandung 1906 & Peta Kepulauan 1907",
+    "fullStory": "Taman Sister City diresmikan pada 26 Juli 2024 di persimpangan Jalan LLRE Martadinata dan Jalan Seram sebagai simbol kerja sama internasional Kota Bandung. Namun, dari sudut pandang toponimi, penamaan berbahasa asing ini menggeser identitas lokal yang telah lama ada. Nama Jalan Seram sendiri memiliki akar sejarah kuat sejak pembentukan Gemeente Bandung pada 1906 dan rancangan peta tahun 1907 yang menetapkan tema nama kepulauan Nusantara bagi jalan-jalan di kawasan tersebut. Kajian mengusulkan perubahan nama menjadi Taman Seram.",
+    "hotspotNote": "Simpul hijau persimpangan Riau (LLRE Martadinata) dan Jalan Seram.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#164b31",
+      "skyMid": "#7ba88c",
+      "ground": "#243829",
+      "accent": "#f59e0b"
+    },
+    "photos": [
+      "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"
+    ]
+  },
+  {
+    "id": 24,
+    "oldName": "Taman Transformers",
+    "newName": "Taman Cibeunying Utara",
+    "category": "perubahan",
+    "categoryLabel": "Pembaruan Toponimi",
+    "location": "Koridor Utara Sungai Cibeunying",
+    "lat": -6.9061,
+    "lng": 107.6244,
+    "era": "Tjibeunjing Plantsoen 1920 – Noord 1933",
+    "fullStory": "Taman yang dipasangi patung robot Transformers pada Desember 2015 ini sebenarnya berakar dari era kolonial. Berdasarkan catatan koran De Preanger-bode, Sidang Dewan Gemeente Bandung pada 22 Desember 1920 menetapkan kawasan sabuk hijau alami ini bernama Tjibeunjing Plantsoen, yang pada tahun 1933 dibagi menjadi bagian utara (Noord) dan selatan (Zuid). Pasca-1950, namanya diindonesiakan menjadi Taman Cibeunying Utara. Untuk memulihkan memori sejarah serta identitas tata kota taman (tuinstad) Bandung, kajian merekomendasikan pengembalian nama menjadi Taman Cibeunying Utara.",
+    "hotspotNote": "Sabuk hijau linier warisan Sidang Dewan Gemeente Bandung 22 Desember 1920.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#0f452b",
+      "skyMid": "#6ca080",
+      "ground": "#1e3324",
+      "accent": "#E06A2B"
+    },
+    "photos": [
+      "media/CibeunyingUtara-2_LARGE.webp",
+      "media/CibeunyingUtara-3_LARGE.webp",
+      "media/CibeunyingUtara-4_LARGE.webp",
+      "media/CibeunyingUtara-1_LARGE.webp"
+    ]
+  },
+  {
+    "id": 25,
+    "oldName": "Taman Cibeunying Selatan",
+    "newName": "Taman Cibeunying Selatan (Dipertahankan)",
+    "category": "tetap",
+    "categoryLabel": "Nama Dipertahankan",
+    "location": "Sepanjang Jl. Ciliwung (Cibeunying Selatan)",
+    "lat": -6.9073,
+    "lng": 107.6248,
+    "era": "Tjibeunjing Plantsoen Zuid 1933 – Sentra Tanaman 1980-an",
+    "fullStory": "Memiliki akar sejarah yang sama dengan bagian utaranya, taman linier di sepanjang Jalan Ciliwung ini bermula dari penetapan sabuk hijau kolonial Tjibeunjing Plantsoen pada 22 Desember 1920, yang kemudian terbagi menjadi Tjibeunjing Plantsoen Zuid pada tahun 1933. Setelah tahun 1950 namanya diubah menjadi Taman Cibeunying Selatan, dan pada dekade 1980-an dikembangkan Wali Kota Ateng Wahyudi menjadi sentra kios tanaman hias lintas generasi. Kajian merekomendasikan untuk mempertahankan nama Taman Cibeunying Selatan karena kesinambungan historisnya yang kuat.",
+    "hotspotNote": "Taman linier rindang dan sentra flora tanaman hias bersejarah sejak era Wali Kota Ateng Wahyudi.",
+    "video360Url": "",
+    "pano360Url": "",
+    "palette": {
+      "skyTop": "#11472e",
+      "skyMid": "#72a384",
+      "ground": "#203425",
+      "accent": "#10b981"
+    },
+    "photos": [
+      "media/CibeunyingSelatan-1_LARGE.webp",
+      "media/CibeunyingSelatan-2_LARGE.webp",
+      "media/CibeunyingSelatan-4_LARGE.webp"
+    ]
+  }
+]
