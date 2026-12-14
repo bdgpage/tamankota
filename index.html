@@ -188,6 +188,22 @@
             height: 100%;
             min-height: 0;
             overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        .card-photo-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .card-photo-item {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
         }
 
         .park-slide-body {
@@ -203,12 +219,12 @@
         @media (orientation: portrait), (max-width: 640px) {
             #catalogWorkspace {
                 height: calc(100dvh - 4.25rem);
-                min-height: 500px;
+                min-height: 520px;
             }
 
             .park-slide {
                 grid-template-columns: 1fr;
-                grid-template-rows: clamp(145px, 26dvh, 240px) minmax(0, 1fr);
+                grid-template-rows: clamp(150px, 26dvh, 240px) minmax(0, 1fr);
             }
 
             .park-slide-media {
@@ -382,7 +398,7 @@
     <!-- ==================== 1. HERO SECTION (FULL-SCREEN PARALLAX) ==================== -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div id="heroParallaxBg" class="hero-bg-layer absolute inset-0 bg-cover bg-center bg-no-repeat"
-             style="background-image: url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=2000&q=85');">
+             style="background-image: url('Cover taman.jpg'), url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=2000&q=85');">
         </div>
 
         <div class="absolute inset-0 bg-gradient-to-b from-bandung-deep/85 via-bandung-forest/75 to-bandung-deep/95"></div>
@@ -535,7 +551,7 @@
                     Transformasi Nama & Sejarah Toponimi Taman
                 </h2>
                 <p class="text-bandung-charcoal/80 text-xs sm:text-sm">
-                    Geser kartu atau gunakan navigasi untuk menelusuri taman kota Bandung dan buka <strong>Tur Virtual 360° & Galeri</strong>.
+                    Geser kartu atau foto taman untuk menelusuri direktori Bandung, lihat titik <strong>Lokasi Peta</strong>, serta buka <strong>Tur Virtual 360°</strong>.
                 </p>
             </div>
 
@@ -648,7 +664,7 @@
                         </div>
                         <div class="hidden lg:block text-[11px] text-bandung-charcoal/65 font-medium shrink-0">
                             <i class="fa-regular fa-hand-pointer text-bandung-orange mr-1"></i>
-                            Seret kartu, panah keyboard, atau klik titik
+                            Seret kartu, geser foto, atau klik titik lokasi peta
                         </div>
                     </div>
 
@@ -846,16 +862,77 @@
                             <span class="text-[11px] font-bold uppercase tracking-wider text-bandung-orange">Kajian Sejarah & Toponimi Lengkap</span>
                             <h4 id="modalNarrativeHeading" class="font-serif text-xl font-bold text-bandung-forest mt-0.5">Asal-Usul & Rekomendasi Penamaan</h4>
                         </div>
-                        <div class="flex items-center gap-2 text-xs bg-bandung-ivory px-3.5 py-2 rounded-xl border border-bandung-sage/20">
+                        <button type="button" id="modalLocationBtn" onclick="openMapModalFromParkModal()"
+                                class="flex items-center gap-2 text-xs bg-bandung-ivory hover:bg-bandung-forest hover:text-white px-3.5 py-2 rounded-xl border border-bandung-sage/20 transition-colors cursor-pointer">
                             <i class="fa-solid fa-map-pin text-bandung-orange"></i>
-                            <span id="modalLocationText" class="font-semibold text-bandung-charcoal">Kota Bandung</span>
-                        </div>
+                            <span id="modalLocationText" class="font-semibold">Kota Bandung</span>
+                        </button>
                     </div>
                     <p id="modalFullStory" class="text-sm sm:text-base text-bandung-charcoal/85 leading-relaxed">
                         Deskripsi sejarah toponimi lengkap akan tampil di sini.
                     </p>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. MODAL PREVIEW LOKASI & GOOGLE MAPS ==================== -->
+    <div id="mapModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-2 sm:p-5 bg-black/80 backdrop-blur-md transition-opacity">
+        <div class="bg-bandung-paper w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl border border-white/20 overflow-hidden flex flex-col">
+
+            <!-- Map Modal Top Bar -->
+            <div class="bg-bandung-forest text-white px-5 py-4 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-bandung-orange text-white font-bold text-sm flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </span>
+                    <div class="truncate">
+                        <h3 id="mapModalTitle" class="font-serif text-lg sm:text-xl font-bold truncate">Lokasi Taman</h3>
+                        <p id="mapModalAddress" class="text-xs text-white/80 truncate">Kota Bandung</p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="closeMapModal()" title="Tutup Peta" class="p-2.5 rounded-xl bg-bandung-orange hover:bg-orange-600 text-white transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Map Modal Body -->
+            <div class="p-4 sm:p-6 space-y-4 overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-bandung-sage/25 shadow-sm">
+                    <div class="text-xs sm:text-sm">
+                        <span class="text-bandung-charcoal/65 font-medium">Koordinat (Lat, Long):</span>
+                        <strong id="mapModalCoords" class="font-mono text-bandung-forest ml-1.5">-6.9125, 107.6097</strong>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="copyMapCoords()" id="copyCoordsBtn"
+                                class="px-3 py-1.5 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-xs font-semibold border border-bandung-sage/25 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyCoordsLabel">Salin Koordinat</span>
+                        </button>
+                        <a id="openGoogleMapsExternalLink" href="https://www.google.com/maps?q=-6.9125,107.6097" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-1.5 rounded-xl bg-bandung-orange hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Buka di Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Embedded Google Map Preview -->
+                <div class="relative w-full h-[320px] sm:h-[420px] rounded-2xl overflow-hidden bg-bandung-ivory border border-bandung-sage/30 shadow-inner">
+                    <iframe id="googleMapIframe"
+                            src=""
+                            title="Preview Peta Lokasi Taman"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <p class="text-xs text-bandung-charcoal/70">
+                    * Titik koordinat pada <code class="px-1 py-0.5 rounded bg-white border border-bandung-sage/20">parks.json</code> dapat Anda sesuaikan kapan saja melalui field <code class="px-1 py-0.5 rounded bg-white border border-bandung-sage/20">"lat"</code> dan <code class="px-1 py-0.5 rounded bg-white border border-bandung-sage/20">"lng"</code>.
+                </p>
             </div>
         </div>
     </div>
@@ -868,6 +945,8 @@
         let filteredParks = [];
         let currentSlide = 0;
         let activeParkIndex = 0;
+        let activeMapParkIndex = 0;
+        const cardPhotoIndices = {}; // Menyimpan indeks foto aktif per park.id
 
         // ==================== KEYWORD HIGHLIGHT HELPER ====================
         function escapeRegExp(str) {
@@ -1007,6 +1086,171 @@
         }
         document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
 
+        // ==================== INTERNAL CARD PHOTO SLIDER CONTROLS ====================
+        function getParkPhotoIndex(parkId, totalPhotos) {
+            if (totalPhotos <= 1) return 0;
+            const current = cardPhotoIndices[parkId] || 0;
+            return Math.max(0, Math.min(current, totalPhotos - 1));
+        }
+
+        function updateCardPhotoUI(parkId, totalPhotos) {
+            const idx = getParkPhotoIndex(parkId, totalPhotos);
+            cardPhotoIndices[parkId] = idx;
+
+            const track = document.getElementById(`cardPhotoTrack-${parkId}`);
+            if (track) {
+                track.style.transform = `translateX(-${idx * 100}%)`;
+            }
+
+            const prevBtn = document.getElementById(`photoPrev-${parkId}`);
+            const nextBtn = document.getElementById(`photoNext-${parkId}`);
+            if (prevBtn) prevBtn.disabled = idx <= 0;
+            if (nextBtn) nextBtn.disabled = idx >= totalPhotos - 1;
+
+            document.querySelectorAll(`.card-photo-dot-${parkId}`).forEach((dot, dIdx) => {
+                if (dIdx === idx) {
+                    dot.classList.remove('w-1.5', 'bg-white/55');
+                    dot.classList.add('w-4', 'bg-bandung-orange');
+                } else {
+                    dot.classList.remove('w-4', 'bg-bandung-orange');
+                    dot.classList.add('w-1.5', 'bg-white/55');
+                }
+            });
+        }
+
+        function moveCardPhoto(event, parkId, totalPhotos, step) {
+            if (event) event.stopPropagation();
+            if (totalPhotos <= 1) return;
+            const nextIdx = Math.max(0, Math.min((cardPhotoIndices[parkId] || 0) + step, totalPhotos - 1));
+            cardPhotoIndices[parkId] = nextIdx;
+            updateCardPhotoUI(parkId, totalPhotos);
+        }
+
+        function goToCardPhoto(event, parkId, totalPhotos, targetIdx) {
+            if (event) event.stopPropagation();
+            if (totalPhotos <= 1) return;
+            cardPhotoIndices[parkId] = Math.max(0, Math.min(targetIdx, totalPhotos - 1));
+            updateCardPhotoUI(parkId, totalPhotos);
+        }
+
+        function attachCardPhotoSwipeListeners() {
+            document.querySelectorAll('.park-slide-media[data-park-id]').forEach((mediaEl) => {
+                const parkId = Number(mediaEl.dataset.parkId);
+                const totalPhotos = Number(mediaEl.dataset.photoCount || 0);
+                if (totalPhotos <= 1) return;
+
+                const photoTrack = mediaEl.querySelector('.card-photo-track');
+                if (!photoTrack) return;
+
+                let isPhotoDragging = false;
+                let photoStartX = 0;
+
+                mediaEl.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('button')) return;
+                    e.stopPropagation();
+                    isPhotoDragging = true;
+                    photoStartX = e.clientX;
+                    photoTrack.style.transition = 'none';
+                    try { mediaEl.setPointerCapture(e.pointerId); } catch (_) {}
+                });
+
+                mediaEl.addEventListener('pointermove', (e) => {
+                    if (!isPhotoDragging) return;
+                    e.stopPropagation();
+                    const diff = e.clientX - photoStartX;
+                    const width = mediaEl.clientWidth || 1;
+                    const percentOffset = (diff / width) * 100;
+                    const baseIdx = getParkPhotoIndex(parkId, totalPhotos);
+                    photoTrack.style.transform = `translateX(${-(baseIdx * 100) + percentOffset}%)`;
+                });
+
+                const finishPhotoSwipe = (e) => {
+                    if (!isPhotoDragging) return;
+                    e.stopPropagation();
+                    isPhotoDragging = false;
+                    photoTrack.style.transition = '';
+                    const diff = e.clientX - photoStartX;
+                    const currentIdx = getParkPhotoIndex(parkId, totalPhotos);
+                    if (diff < -35 && currentIdx < totalPhotos - 1) {
+                        cardPhotoIndices[parkId] = currentIdx + 1;
+                    } else if (diff > 35 && currentIdx > 0) {
+                        cardPhotoIndices[parkId] = currentIdx - 1;
+                    }
+                    updateCardPhotoUI(parkId, totalPhotos);
+                    try { mediaEl.releasePointerCapture(e.pointerId); } catch (_) {}
+                };
+
+                mediaEl.addEventListener('pointerup', finishPhotoSwipe);
+                mediaEl.addEventListener('pointercancel', finishPhotoSwipe);
+            });
+        }
+
+        // ==================== MAP MODAL PREVIEW ====================
+        function formatCoords(park) {
+            const lat = Number(park.lat);
+            const lng = Number(park.lng);
+            if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+                return `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+            }
+            return '-6.9125, 107.6097';
+        }
+
+        function openMapModal(parkIndex) {
+            if (!parksData.length) return;
+            activeMapParkIndex = parkIndex;
+            const park = parksData[parkIndex];
+            const lat = !Number.isNaN(Number(park.lat)) ? Number(park.lat) : -6.9125;
+            const lng = !Number.isNaN(Number(park.lng)) ? Number(park.lng) : 107.6097;
+            const coordsStr = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+
+            document.getElementById('mapModalTitle').textContent = park.newName;
+            document.getElementById('mapModalAddress').textContent = park.location;
+            document.getElementById('mapModalCoords').textContent = coordsStr;
+            document.getElementById('copyCoordsLabel').textContent = 'Salin Koordinat';
+
+            const extLink = document.getElementById('openGoogleMapsExternalLink');
+            extLink.href = `https://www.google.com/maps?q=${lat},${lng}`;
+
+            const iframe = document.getElementById('googleMapIframe');
+            iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&hl=id&z=16&output=embed`;
+
+            const mapModal = document.getElementById('mapModal');
+            mapModal.classList.remove('hidden');
+            mapModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openMapModalFromParkModal() {
+            openMapModal(activeParkIndex);
+        }
+
+        function closeMapModal() {
+            const mapModal = document.getElementById('mapModal');
+            mapModal.classList.add('hidden');
+            mapModal.classList.remove('flex');
+            document.getElementById('googleMapIframe').src = '';
+
+            const parkModal = document.getElementById('parkModal');
+            if (parkModal.classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function copyMapCoords() {
+            const coordsText = document.getElementById('mapModalCoords').textContent.trim();
+            const labelEl = document.getElementById('copyCoordsLabel');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(coordsText).then(() => {
+                    labelEl.textContent = 'Tersalin!';
+                    setTimeout(() => { labelEl.textContent = 'Salin Koordinat'; }, 1800);
+                }).catch(() => {});
+            }
+        }
+
+        document.getElementById('mapModal').addEventListener('click', (e) => {
+            if (e.target.id === 'mapModal') closeMapModal();
+        });
+
         // ==================== HORIZONTAL SLIDER RENDER & CONTROLS ====================
         function getBadgeStyle(category) {
             if (category === 'perubahan') {
@@ -1079,39 +1323,71 @@
                 const highlightedOldName = highlightText(park.oldName, activeQuery);
                 const highlightedNewName = highlightText(park.newName, activeQuery);
                 const highlightedStory = highlightText(park.fullStory, activeQuery);
-                const coverPhoto = (park.photos && park.photos[0]) || `https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}`;
 
-                return `
-                <article class="park-slide">
-                    <!-- Media Column -->
-                    <div class="park-slide-media bg-bandung-deep">
-                        <img src="${coverPhoto}"
-                             alt="${escapeHtml(park.newName)}"
+                const photos = Array.isArray(park.photos) && park.photos.length > 0
+                    ? park.photos
+                    : [`https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}`];
+                const photoCount = photos.length;
+                const activePhotoIdx = getParkPhotoIndex(park.id, photoCount);
+                const coordsDisplay = formatCoords(park);
+
+                const photoSlidesHtml = photos.map((photoUrl, pIdx) => `
+                    <div class="card-photo-item relative h-full w-full">
+                        <img src="${photoUrl}"
+                             alt="${escapeHtml(park.newName)} - Foto ${pIdx + 1}"
                              draggable="false"
                              onerror="this.src='https://placehold.co/800x600/0D4C2F/F5F2EB?text=${encodeURIComponent(park.newName)}'"
                              class="w-full h-full object-cover">
+                    </div>
+                `).join('');
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
+                const photoControlsHtml = photoCount > 1 ? `
+                    <button type="button" id="photoPrev-${park.id}"
+                            onclick="moveCardPhoto(event, ${park.id}, ${photoCount}, -1)"
+                            aria-label="Foto Sebelumnya"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/55 hover:bg-bandung-orange text-white flex items-center justify-center text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" id="photoNext-${park.id}"
+                            onclick="moveCardPhoto(event, ${park.id}, ${photoCount}, 1)"
+                            aria-label="Foto Berikutnya"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/55 hover:bg-bandung-orange text-white flex items-center justify-center text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                        ${photos.map((_, dIdx) => `
+                            <button type="button"
+                                    onclick="goToCardPhoto(event, ${park.id}, ${photoCount}, ${dIdx})"
+                                    aria-label="Foto ${dIdx + 1}"
+                                    class="card-photo-dot-${park.id} h-1.5 rounded-full transition-all ${dIdx === activePhotoIdx ? 'w-4 bg-bandung-orange' : 'w-1.5 bg-white/55 hover:bg-white'}">
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                <article class="park-slide">
+                    <!-- Media Column with Internal Photo Slider -->
+                    <div class="park-slide-media bg-bandung-deep select-none" data-park-id="${park.id}" data-photo-count="${photoCount}">
+                        <div id="cardPhotoTrack-${park.id}" class="card-photo-track" style="transform: translateX(-${activePhotoIdx * 100}%);">
+                            ${photoSlidesHtml}
+                        </div>
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20 pointer-events-none"></div>
 
                         <!-- Number Badge -->
-                        <div class="absolute top-2.5 left-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-xs sm:text-base flex items-center justify-center border border-white/20 shadow-lg">
+                        <div class="absolute top-2.5 left-2.5 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-bandung-forest/95 backdrop-blur-md text-white font-serif font-bold text-xs sm:text-base flex items-center justify-center border border-white/20 shadow-lg">
                             ${numStr}
                         </div>
 
+                        ${photoControlsHtml}
+
                         <!-- 360 Interactive Floating Button -->
-                        <button onclick="openParkModal(${safeIndex}, '360')"
-                                class="pulse-ring absolute bottom-2.5 right-2.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold shadow-xl flex items-center gap-1 transition-transform hover:scale-105">
+                        <button type="button" onclick="openParkModal(${safeIndex}, '360')"
+                                class="pulse-ring absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full bg-bandung-orange hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold shadow-xl flex items-center gap-1 transition-transform hover:scale-105">
                             <i class="fa-solid fa-vr-cardboard"></i>
                             <span>360°</span>
                         </button>
-
-                        <!-- Location Tag Bottom Left -->
-                        <div class="absolute bottom-2.5 left-2.5 right-20 text-white">
-                            <p class="text-[10px] sm:text-[11px] text-white/95 flex items-center gap-1 truncate">
-                                <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
-                                <span class="truncate">${highlightedLocation}</span>
-                            </p>
-                        </div>
                     </div>
 
                     <!-- Content Column -->
@@ -1138,6 +1414,19 @@
                                     ${highlightedNewName}
                                 </h3>
                             </div>
+
+                            <!-- Widget Location & Lat-Long Below Title -->
+                            <div class="mb-2 flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="openMapModal(${safeIndex})"
+                                        title="Klik untuk melihat preview peta lokasi taman"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-bandung-ivory hover:bg-bandung-forest text-bandung-charcoal hover:text-white border border-bandung-sage/30 text-[11px] sm:text-xs font-medium transition-colors max-w-full cursor-pointer group">
+                                    <i class="fa-solid fa-location-dot text-bandung-orange shrink-0"></i>
+                                    <span class="truncate">${highlightedLocation}</span>
+                                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-white/90 text-bandung-forest group-hover:bg-bandung-orange group-hover:text-white shrink-0">
+                                        ${escapeHtml(coordsDisplay)}
+                                    </span>
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Scrollable Historical Narrative so Buttons Always Stay Visible -->
@@ -1150,15 +1439,15 @@
                         <!-- Fixed Bottom Action Bar -->
                         <div class="pt-2 mt-1.5 border-t border-bandung-sage/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
                             <div class="flex items-center gap-1.5 sm:gap-2">
-                                <button onclick="openParkModal(${safeIndex}, '360')"
+                                <button type="button" onclick="openParkModal(${safeIndex}, '360')"
                                         class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-bandung-forest hover:bg-bandung-deep text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
                                     <i class="fa-solid fa-street-view text-bandung-orange"></i>
                                     <span>Tur 360° & Galeri</span>
                                 </button>
-                                <button onclick="openParkModal(${safeIndex}, 'gallery')"
+                                <button type="button" onclick="openParkModal(${safeIndex}, 'gallery')"
                                         class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-bandung-ivory hover:bg-bandung-sage/25 text-bandung-forest text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1">
                                     <i class="fa-regular fa-images"></i>
-                                    <span>Foto (${(park.photos || []).length})</span>
+                                    <span>Foto (${photoCount})</span>
                                 </button>
                             </div>
 
@@ -1171,8 +1460,14 @@
                 `;
             }).join('');
 
+            attachCardPhotoSwipeListeners();
+            filteredParks.forEach((park) => {
+                const pCount = Array.isArray(park.photos) && park.photos.length > 0 ? park.photos.length : 1;
+                updateCardPhotoUI(park.id, pCount);
+            });
+
             dotsContainer.innerHTML = filteredParks.map((park, idx) => `
-                <button onclick="goToSlide(${idx})"
+                <button type="button" onclick="goToSlide(${idx})"
                         aria-label="Ke Taman ${idx + 1}: ${escapeHtml(park.newName)}"
                         title="Taman ${idx + 1} - ${escapeHtml(park.newName)}"
                         class="slider-dot h-1.5 sm:h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 sm:w-6 bg-bandung-forest' : 'w-1.5 sm:w-2 bg-bandung-sage/45 hover:bg-bandung-orange'}">
@@ -1256,7 +1551,7 @@
             });
         }
 
-        // Mouse Drag & Touch Swipe Support on Horizontal Slider
+        // Mouse Drag & Touch Swipe Support on Horizontal Slider (Diabaikan jika di area foto)
         (function setupSliderSwipe() {
             const viewport = document.getElementById('sliderViewport');
             const track = document.getElementById('parksTrack');
@@ -1264,7 +1559,7 @@
             let startX = 0;
 
             viewport.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('button, a, .story-scroll')) return;
+                if (e.target.closest('button, a, .story-scroll, .park-slide-media')) return;
                 isDown = true;
                 startX = e.clientX;
                 track.classList.add('is-dragging');
@@ -1678,7 +1973,7 @@
             document.getElementById('modalTitle').textContent = park.newName;
             document.getElementById('modalStatusPill').textContent = park.categoryLabel;
             document.getElementById('modalOldName').textContent = `Nama Sebelumnya: ${park.oldName}`;
-            document.getElementById('modalLocationText').textContent = park.location;
+            document.getElementById('modalLocationText').textContent = `${park.location} (${formatCoords(park)})`;
             document.getElementById('modalNarrativeHeading').textContent = `Sejarah & Toponimi ${park.newName}`;
             document.getElementById('modalFullStory').textContent = park.fullStory;
             document.getElementById('hotspotText').textContent = park.hotspotNote || '';
@@ -1791,8 +2086,11 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('parkModal');
-            if (!modal.classList.contains('hidden')) {
+            const mapModal = document.getElementById('mapModal');
+            const parkModal = document.getElementById('parkModal');
+            if (!mapModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeMapModal();
+            } else if (!parkModal.classList.contains('hidden')) {
                 if (e.key === 'Escape') closeParkModal();
                 if (e.key === 'ArrowRight') navigateModal(1);
                 if (e.key === 'ArrowLeft') navigateModal(-1);
