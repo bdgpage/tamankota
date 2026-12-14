@@ -141,6 +141,19 @@
             flex-direction: column;
         }
 
+        #emptyState {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #emptyState.hidden {
+            display: none;
+        }
+
         #sliderCardFrame {
             flex: 1 1 0%;
             min-height: 0;
@@ -671,7 +684,7 @@
                 </div>
 
                 <!-- Empty State if Search Finds Nothing or JSON Fails to Load -->
-                <div id="emptyState" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 bg-white rounded-3xl border border-bandung-sage/25 shadow-sm">
+                <div id="emptyState" class="hidden text-center p-6 bg-white rounded-3xl border border-bandung-sage/25 shadow-sm">
                     <div class="w-12 h-12 rounded-full bg-bandung-ivory text-bandung-forest flex items-center justify-center mx-auto mb-2.5 text-lg">
                         <i class="fa-solid fa-tree-city"></i>
                     </div>
@@ -946,7 +959,7 @@
         let currentSlide = 0;
         let activeParkIndex = 0;
         let activeMapParkIndex = 0;
-        const cardPhotoIndices = {}; // Menyimpan indeks foto aktif per park.id
+        const cardPhotoIndices = {};
 
         // ==================== KEYWORD HIGHLIGHT HELPER ====================
         function escapeRegExp(str) {
@@ -1297,6 +1310,11 @@
             resultCountText.innerHTML = `Menampilkan <strong>${filteredParks.length}</strong> dari <strong>${parksData.length}</strong> taman kota Bandung`;
 
             if (filteredParks.length === 0) {
+                track.innerHTML = '';
+                dotsContainer.innerHTML = '';
+                track.style.transform = 'translateX(0%)';
+                updateSliderUI();
+
                 sliderWrapper.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 document.getElementById('emptyStateTitle').textContent = 'Taman Tidak Ditemukan';
@@ -1505,8 +1523,8 @@
 
             counterBadge.textContent = total > 0 ? `Taman ${currentSlide + 1} / ${total}` : 'Taman 0 / 0';
 
-            const atStart = currentSlide === 0;
-            const atEnd = currentSlide >= total - 1;
+            const atStart = total === 0 || currentSlide === 0;
+            const atEnd = total === 0 || currentSlide >= total - 1;
 
             prevBtn.disabled = atStart;
             floatingPrevBtn.disabled = atStart;
@@ -1515,7 +1533,9 @@
 
             if (total <= 1) {
                 prevPreviewHint.classList.add('hidden');
+                prevPreviewHint.classList.remove('lg:inline-flex');
                 nextPreviewHint.classList.add('hidden');
+                nextPreviewHint.classList.remove('sm:inline-flex');
                 slideCueBanner.classList.add('hidden');
             } else {
                 slideCueBanner.classList.remove('hidden');
@@ -1559,6 +1579,7 @@
             let startX = 0;
 
             viewport.addEventListener('pointerdown', (e) => {
+                if (filteredParks.length <= 1) return;
                 if (e.target.closest('button, a, .story-scroll, .park-slide-media')) return;
                 isDown = true;
                 startX = e.clientX;
